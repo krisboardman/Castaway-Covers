@@ -41,6 +41,12 @@ export const pageMetadata = {
     description: 'Custom marine-grade vinyl covers for outdoor furniture, measured, made and installed by a local Rumson, NJ business. Serving Rumson, Red Bank, Long Branch, Middletown and all of Monmouth County.',
     keywords: 'custom boat and patio covers Monmouth County NJ, outdoor furniture covers near me, Rumson, Red Bank, Long Branch, Middletown, Holmdel',
   },
+  gallery: {
+    path: '/gallery',
+    title: 'Photo Gallery: Custom Outdoor Furniture Covers | Castaway Covers',
+    description: 'Photos of finished Castaway Covers: custom marine vinyl covers for outdoor bars, grills, sofas, chairs, chaise lounges and tables, made in Rumson, NJ.',
+    keywords: 'custom outdoor furniture cover photos, patio cover gallery, grill cover, outdoor bar cover, Monmouth County NJ',
+  },
   faqs: {
     path: '/faqs',
     title: 'Frequently Asked Questions | Castaway Covers',

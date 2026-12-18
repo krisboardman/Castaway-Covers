@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <!-- Homepage -->
   <url>
     <loc>https://castawaycovers.com/</loc>
@@ -14,6 +14,110 @@
     <lastmod>2026-04-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+
+  <!-- Photo gallery (image sitemap entries for each photo) -->
+  <url>
+    <loc>https://castawaycovers.com/gallery</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/Tables/castaway-covers-tan-vinyl-l-shaped-bar-cover-covered-porch.jpg</image:loc>
+      <image:caption>Tan Castaway Covers marine vinyl cover custom fit to an L-shaped outdoor bar on a covered porch</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/Tables/castaway-covers-tan-vinyl-l-shaped-bar-cover-side-view.jpg</image:loc>
+      <image:caption>Tan Castaway Covers custom cover on an L-shaped outdoor bar, side view</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/Tables/castaway-covers-tan-vinyl-blackstone-grill-cover-after.jpg</image:loc>
+      <image:caption>Tan Castaway Covers custom grill cover on a Blackstone grill on a deck</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/gallery/castaway-covers-tan-vinyl-grill-cover-deck.webp</image:loc>
+      <image:caption>Tan Castaway Covers marine vinyl grill cover on a deck in Monmouth County, NJ</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/hero/castaway-covers-tan-vinyl-grill-cover-deck-railing.webp</image:loc>
+      <image:caption>Tan Castaway Covers custom grill cover on a deck beside a railing</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/Tables/castaway-covers-cream-vinyl-grill-island-cover-waterfront-deck.jpg</image:loc>
+      <image:caption>Cream Castaway Covers cover protecting a grill island on a waterfront deck</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/hero/castaway-covers-white-vinyl-grill-island-and-dining-table-cover-deck.webp</image:loc>
+      <image:caption>White Castaway Covers vinyl cover fitted over a grill island and dining table on a deck</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/Sofas-Loveseats/castaway-covers-rust-vinyl-sectional-cover-waterfront-deck.jpg</image:loc>
+      <image:caption>Rust-colored Castaway Covers sectional cover on a waterfront deck</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/Sofas-Loveseats/castaway-covers-tan-vinyl-sofa-cover-patio-pavers.jpg</image:loc>
+      <image:caption>Tan Castaway Covers marine vinyl sofa cover on a paver patio</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/Sofas-Loveseats/castaway-covers-blue-vinyl-loveseat-cover-deck-railing.jpg</image:loc>
+      <image:caption>Blue Castaway Covers marine vinyl loveseat cover on a deck beside a railing</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/gallery/castaway-covers-navy-blue-vinyl-sofa-and-chair-covers-pergola.webp</image:loc>
+      <image:caption>Navy blue Castaway Covers sofa and chair covers under a pergola</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/Sofas-Loveseats/castaway-covers-gray-vinyl-sofa-cover-bungee-straps-deck.jpg</image:loc>
+      <image:caption>Gray Castaway Covers sofa cover with built-in bungee storage straps on a deck</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/gallery/castaway-covers-slate-blue-vinyl-chaise-lounge-cover-bamboo-backdrop.webp</image:loc>
+      <image:caption>Slate blue Castaway Covers chaise lounge cover on a paver patio</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/Chairs-Recliners/castaway-covers-charcoal-vinyl-wicker-chair-cover-pergola.jpg</image:loc>
+      <image:caption>Charcoal Castaway Covers marine vinyl cover on a wicker chair under a pergola</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/Chairs-Recliners/castaway-covers-blue-vinyl-chair-cover-porch.jpg</image:loc>
+      <image:caption>Blue Castaway Covers marine vinyl chair cover on a porch next to a teak side table</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/gallery/castaway-covers-gray-vinyl-patio-chair-covers-umbrella-deck.webp</image:loc>
+      <image:caption>Gray Castaway Covers patio chair covers on a deck under an umbrella</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/Chairs-Recliners/castaway-covers-gray-vinyl-chair-cover-bungee-straps.jpg</image:loc>
+      <image:caption>Gray Castaway Covers chair cover with built-in bungee storage straps on a deck</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/Ottomans/castaway-covers-gray-vinyl-ottoman-cover-stone-patio.jpg</image:loc>
+      <image:caption>Gray Castaway Covers marine vinyl ottoman cover on a stone patio</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/gallery/castaway-covers-blue-vinyl-table-cover-deck-railing.webp</image:loc>
+      <image:caption>Blue Castaway Covers marine vinyl table cover on a deck beside a round side table</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/gallery/castaway-covers-red-vinyl-bar-table-cover-patio.webp</image:loc>
+      <image:caption>Red Castaway Covers marine vinyl bar table cover on a patio</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/Tables/castaway-covers-tan-vinyl-table-cover-scalloped-edge-patio.jpg</image:loc>
+      <image:caption>Tan Castaway Covers table cover with a scalloped edge on a patio</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/Tables/castaway-covers-tan-vinyl-table-set-cover-lakefront-patio.jpg</image:loc>
+      <image:caption>Tan Castaway Covers table set cover on a lakefront patio in summer</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/Tablesets/castaway-covers-tan-vinyl-table-set-cover-winter-snow.jpg</image:loc>
+      <image:caption>Tan Castaway Covers table set cover protecting patio furniture in winter snow</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/Tablesets/castaway-covers-tan-vinyl-table-set-cover-bungee-straps.jpg</image:loc>
+      <image:caption>Tan Castaway Covers table set cover with a bungee strap system</image:caption>
+    </image:image>
   </url>
 
   <!-- Product Pages -->

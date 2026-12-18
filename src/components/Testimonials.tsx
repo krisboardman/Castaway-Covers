@@ -21,7 +21,7 @@ const TESTIMONIALS = [
 const STORM_TESTIMONIAL = {
   quote: 'Your covers stand up to the storm.',
   town: 'Red Bank, NJ',
-  image: '/images/testimonials/red-bank-storm.jpg',
+  image: '/images/testimonials/castaway-covers-red-bank-nj-cover-after-storm.jpg',
   alt: 'Castaway Cover still in place on a Red Bank deck after a storm, with leaves and branches scattered around it',
 };
 
