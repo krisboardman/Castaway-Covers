@@ -42,6 +42,9 @@ export default function Header() {
             <Link href="/features" className="text-gray-700 hover:text-brand-teal font-medium transition-colors">
               Craftsmanship
             </Link>
+            <Link href="/gallery" className="text-gray-700 hover:text-brand-teal font-medium transition-colors">
+              Gallery
+            </Link>
             <Link href="/cart" className="relative text-gray-700 hover:text-brand-teal font-medium transition-colors">
               Cart
               {mounted && itemCount > 0 && (
@@ -120,6 +123,13 @@ export default function Header() {
               className="text-sm font-medium text-gray-700 hover:text-brand-teal transition-colors whitespace-nowrap"
             >
               Craftsmanship
+            </Link>
+            <Link
+              href="/gallery"
+              onClick={closeMenu}
+              className="text-sm font-medium text-gray-700 hover:text-brand-teal transition-colors whitespace-nowrap"
+            >
+              Gallery
             </Link>
             <Link
               href="/design"

@@ -74,8 +74,8 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             <div className="relative aspect-square rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow">
               <Image
-                src="/images/gallery/Gallery1.webp"
-                alt="Lounge Chair Cover"
+                src="/images/gallery/castaway-covers-blue-vinyl-chair-cover-porch-teak-side-table.webp"
+                alt="Blue marine vinyl chair cover on a porch, custom made by Castaway Covers"
                 fill
                 sizes="(max-width: 768px) 50vw, 33vw"
                 className="object-cover"
@@ -84,8 +84,8 @@ export default function Home() {
             </div>
             <div className="relative aspect-square rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow">
               <Image
-                src="/images/gallery/Gallery2-v2.webp"
-                alt="Outdoor Furniture Cover in Blue"
+                src="/images/gallery/castaway-covers-blue-vinyl-table-cover-deck-railing.webp"
+                alt="Blue Castaway Covers marine vinyl table cover on a deck beside a round side table"
                 fill
                 sizes="(max-width: 768px) 50vw, 33vw"
                 className="object-cover"
@@ -94,8 +94,8 @@ export default function Home() {
             </div>
             <div className="relative aspect-square rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow">
               <Image
-                src="/images/gallery/Gallery3.webp"
-                alt="Table Cover"
+                src="/images/gallery/castaway-covers-red-vinyl-bar-table-cover-patio.webp"
+                alt="Red Castaway Covers marine vinyl bar table cover on a patio"
                 fill
                 sizes="(max-width: 768px) 50vw, 33vw"
                 className="object-cover"
@@ -104,8 +104,8 @@ export default function Home() {
             </div>
             <div className="relative aspect-square rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow">
               <Image
-                src="/images/gallery/Gallery5.webp"
-                alt="Dining Set Cover"
+                src="/images/gallery/castaway-covers-slate-blue-vinyl-chaise-lounge-cover-bamboo-backdrop.webp"
+                alt="Slate blue Castaway Covers chaise lounge cover on a paver patio"
                 fill
                 sizes="(max-width: 768px) 50vw, 33vw"
                 className="object-cover"
@@ -114,8 +114,8 @@ export default function Home() {
             </div>
             <div className="relative aspect-square rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow">
               <Image
-                src="/images/gallery/Gallery4.webp"
-                alt="Available cover colors — nine vinyl swatches in unique tones"
+                src="/images/gallery/castaway-covers-marine-vinyl-color-swatches.webp"
+                alt="Castaway Covers marine vinyl color swatches, nine colors available"
                 fill
                 sizes="(max-width: 768px) 50vw, 33vw"
                 className="object-cover"
@@ -124,8 +124,8 @@ export default function Home() {
             </div>
             <div className="relative aspect-square rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow">
               <Image
-                src="/images/gallery/Gallery6.webp"
-                alt="Loveseat Cover"
+                src="/images/gallery/castaway-covers-navy-blue-vinyl-sofa-and-chair-covers-pergola.webp"
+                alt="Navy blue Castaway Covers sofa and chair covers under a pergola"
                 fill
                 sizes="(max-width: 768px) 50vw, 33vw"
                 className="object-cover"
@@ -134,8 +134,8 @@ export default function Home() {
             </div>
             <div className="relative aspect-square rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow">
               <Image
-                src="/images/gallery/Gallery7.webp"
-                alt="Patio Chair Covers"
+                src="/images/gallery/castaway-covers-gray-vinyl-patio-chair-covers-umbrella-deck.webp"
+                alt="Gray Castaway Covers patio chair covers on a deck under an umbrella"
                 fill
                 sizes="(max-width: 768px) 50vw, 33vw"
                 className="object-cover"
@@ -144,8 +144,8 @@ export default function Home() {
             </div>
             <div className="relative aspect-square rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow">
               <Image
-                src="/images/gallery/Gallery8-grill.webp"
-                alt="Tan marine vinyl grill cover on a deck in Monmouth County, NJ"
+                src="/images/gallery/castaway-covers-tan-vinyl-grill-cover-deck.webp"
+                alt="Tan Castaway Covers marine vinyl grill cover on a deck in Monmouth County, NJ"
                 fill
                 sizes="(max-width: 768px) 50vw, 33vw"
                 className="object-cover"
@@ -154,14 +154,22 @@ export default function Home() {
             </div>
             <div className="relative aspect-square rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow">
               <Image
-                src="/images/gallery/Gallery9.webp"
-                alt="Patio Cover with Storage Straps"
+                src="/images/gallery/castaway-covers-gray-vinyl-chair-cover-bungee-straps-deck.webp"
+                alt="Gray Castaway Covers chair cover with built-in bungee straps on a deck"
                 fill
                 sizes="(max-width: 768px) 50vw, 33vw"
                 className="object-cover"
                 loading="lazy"
               />
             </div>
+          </div>
+          <div className="text-center mt-8">
+            <Link
+              href="/gallery"
+              className="inline-block border border-[#2C8B80] text-[#2C8B80] hover:bg-[#2C8B80]/10 font-semibold px-6 py-3 rounded-full transition-colors"
+            >
+              See the full photo gallery
+            </Link>
           </div>
         </div>
       </section>
@@ -199,8 +207,8 @@ export default function Home() {
             <div className="group border border-gray-200 rounded-lg overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer bg-white/95 backdrop-blur-sm">
               <div className="aspect-[4/3] relative overflow-hidden">
                 <Image
-                  src="/images/homepage-features/feature2.webp"
-                  alt="Quality Hardware"
+                  src="/images/homepage-features/castaway-covers-brass-grommet-and-snap-detail.webp"
+                  alt="Brass grommet and snap on a Castaway Covers marine vinyl cover"
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 20vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -217,8 +225,8 @@ export default function Home() {
             <div className="group border border-gray-200 rounded-lg overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer bg-white/95 backdrop-blur-sm">
               <div className="aspect-[4/3] relative overflow-hidden">
                 <Image
-                  src="/images/homepage-features/feature3.webp"
-                  alt="Waterproof & Protected"
+                  src="/images/homepage-features/castaway-covers-blue-vinyl-water-beading-detail.webp"
+                  alt="Water beading on blue Castaway Covers waterproof marine vinyl"
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 20vw"
                   className="object-cover object-[75%_center] group-hover:scale-105 transition-transform duration-500"
@@ -235,8 +243,8 @@ export default function Home() {
             <div className="group border border-gray-200 rounded-lg overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer bg-white/95 backdrop-blur-sm">
               <div className="aspect-[4/3] relative overflow-hidden">
                 <Image
-                  src="/images/homepage-features/feature4.webp"
-                  alt="Weather Proof"
+                  src="/images/homepage-features/castaway-covers-charcoal-vinyl-wicker-chair-cover-bungee-edge.webp"
+                  alt="Charcoal Castaway Covers vinyl chair cover with scalloped bungee edge over a wicker chair"
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 20vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"

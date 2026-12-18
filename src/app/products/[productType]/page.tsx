@@ -796,61 +796,61 @@ const colorToFileName: { [key: string]: string } = {
 const getGalleryImages = (productType: string, selectedColor?: string) => {
   const galleryImages = {
     'chairs-recliners': [
-      { src: '/images/Chairs-Recliners/chair1.jpg', alt: 'Chair Cover - Front View' },
-      { src: '/images/Chairs-Recliners/chair3.jpg', alt: 'Chair Cover - Side View' },
-      { src: '/images/Chairs-Recliners/chair7.jpg', alt: 'Chair Cover - Outdoor View' },
-      { src: '/images/Chairs-Recliners/chair7.5.jpg', alt: 'Patio chairs before Castaway Covers', badge: 'Before' },
-      { src: '/images/Chairs-Recliners/chair7.6.jpg', alt: 'Same patio chairs protected with Castaway Covers', badge: 'After' },
-      { src: '/images/Chairs-Recliners/chair8.jpg', alt: 'Chair Cover - Built-In Bungee Storage' },
-      { src: '/images/Chairs-Recliners/chair8.5.jpg', alt: 'Wicker chair before Castaway Cover', badge: 'Before' },
-      { src: '/images/Chairs-Recliners/chair8.6.jpg', alt: 'Same wicker chair protected with Castaway Cover', badge: 'After' }
+      { src: '/images/Chairs-Recliners/castaway-covers-slate-blue-vinyl-chaise-cover-patio-pavers.jpg', alt: 'Slate blue Castaway Covers custom cover on a lounge chair on a paver patio' },
+      { src: '/images/Chairs-Recliners/castaway-covers-charcoal-vinyl-wicker-chair-cover-pergola.jpg', alt: 'Charcoal Castaway Covers marine vinyl cover on a wicker chair under a pergola' },
+      { src: '/images/Chairs-Recliners/castaway-covers-blue-vinyl-chair-cover-porch.jpg', alt: 'Blue Castaway Covers marine vinyl chair cover on a porch next to a teak side table' },
+      { src: '/images/Chairs-Recliners/castaway-covers-patio-chairs-under-umbrella-before-cover.jpg', alt: 'Patio chairs and ottoman under an umbrella before Castaway Covers', badge: 'Before' },
+      { src: '/images/Chairs-Recliners/castaway-covers-gray-vinyl-patio-chair-covers-after.jpg', alt: 'Same patio chairs protected with gray Castaway Covers marine vinyl covers', badge: 'After' },
+      { src: '/images/Chairs-Recliners/castaway-covers-gray-vinyl-chair-cover-bungee-straps.jpg', alt: 'Gray Castaway Covers chair cover with built-in bungee storage straps on a deck' },
+      { src: '/images/Chairs-Recliners/castaway-covers-wicker-recliner-before-cover.jpg', alt: 'Wicker recliner before a Castaway Covers cover', badge: 'Before' },
+      { src: '/images/Chairs-Recliners/castaway-covers-black-vinyl-wicker-recliner-cover-after.jpg', alt: 'Same wicker recliner protected with a black Castaway Covers marine vinyl cover', badge: 'After' }
     ],
     'sofas-loveseats': [
-      { src: '/images/Sofas-Loveseats/sofa8.jpg', alt: 'Outdoor sectional before a Castaway Cover', badge: 'Before' },
-      { src: '/images/Sofas-Loveseats/sofa9.jpg', alt: 'Same sectional protected with a Castaway Cover', badge: 'After' },
-      { src: '/images/Sofas-Loveseats/sofa10.jpg', alt: 'Sectional Castaway Cover on a waterfront deck', badge: 'After' },
-      { src: '/images/Sofas-Loveseats/sofa4.jpg', alt: 'Wicker sofa before a Castaway Cover', badge: 'Before' },
-      { src: '/images/Sofas-Loveseats/sofa1.jpg', alt: 'Same wicker sofa protected with a Castaway Cover', badge: 'After' },
-      { src: '/images/Sofas-Loveseats/sofa6.jpg', alt: 'Loveseat Cover in Blue - Outdoor View' },
-      { src: '/images/Sofas-Loveseats/sofa7.jpg', alt: 'Sofa Cover - Built-In Bungee Storage' }
+      { src: '/images/Sofas-Loveseats/castaway-covers-outdoor-sectional-before-cover-waterfront-deck.jpg', alt: 'Outdoor sectional on a waterfront deck before a Castaway Covers cover', badge: 'Before' },
+      { src: '/images/Sofas-Loveseats/castaway-covers-rust-vinyl-sectional-cover-deck.jpg', alt: 'Same sectional protected with a rust-colored Castaway Covers marine vinyl cover', badge: 'After' },
+      { src: '/images/Sofas-Loveseats/castaway-covers-rust-vinyl-sectional-cover-waterfront-deck.jpg', alt: 'Rust-colored Castaway Covers sectional cover on a waterfront deck', badge: 'After' },
+      { src: '/images/Sofas-Loveseats/castaway-covers-wicker-sofa-before-cover.jpg', alt: 'Wicker sofa with blue cushions before a Castaway Covers cover', badge: 'Before' },
+      { src: '/images/Sofas-Loveseats/castaway-covers-tan-vinyl-sofa-cover-patio-pavers.jpg', alt: 'Tan Castaway Covers marine vinyl sofa cover on a paver patio', badge: 'After' },
+      { src: '/images/Sofas-Loveseats/castaway-covers-blue-vinyl-loveseat-cover-deck-railing.jpg', alt: 'Blue Castaway Covers marine vinyl loveseat cover on a deck beside a railing' },
+      { src: '/images/Sofas-Loveseats/castaway-covers-gray-vinyl-sofa-cover-bungee-straps-deck.jpg', alt: 'Gray Castaway Covers sofa cover with built-in bungee storage straps on a deck' }
     ],
     'chaise-lounge': [
-      { src: '/images/ChaiseLounges/chaise1.jpg', alt: 'Chaise Lounge Cover in Blue - Flat Position' },
-      { src: '/images/ChaiseLounges/chaise2.jpg', alt: 'Chaise Lounge Cover in Cream - Flat Position' }
+      { src: '/images/ChaiseLounges/castaway-covers-blue-vinyl-chaise-lounge-cover.jpg', alt: 'Blue Castaway Covers custom chaise lounge cover, flat position' },
+      { src: '/images/ChaiseLounges/castaway-covers-cream-vinyl-chaise-lounge-cover.jpg', alt: 'Cream Castaway Covers custom chaise lounge cover, flat position' }
     ],
     'chaise-lounges': [
-      { src: '/images/ChaiseLounges/chaise1.jpg', alt: 'Chaise Lounge Cover in Blue - Flat Position' },
-      { src: '/images/ChaiseLounges/chaise2.jpg', alt: 'Chaise Lounge Cover in Cream - Flat Position' }
+      { src: '/images/ChaiseLounges/castaway-covers-blue-vinyl-chaise-lounge-cover.jpg', alt: 'Blue Castaway Covers custom chaise lounge cover, flat position' },
+      { src: '/images/ChaiseLounges/castaway-covers-cream-vinyl-chaise-lounge-cover.jpg', alt: 'Cream Castaway Covers custom chaise lounge cover, flat position' }
     ],
     'ottomans': [
-      { src: '/images/Ottomans/ottoman1.jpg', alt: 'Ottoman Cover' },
-      { src: '/images/Ottomans/ottoman4.jpg', alt: 'Ottoman Cover - Gray Outdoor View' }
+      { src: '/images/Ottomans/castaway-covers-light-gray-vinyl-ottoman-cover.jpg', alt: 'Light gray Castaway Covers custom ottoman cover' },
+      { src: '/images/Ottomans/castaway-covers-gray-vinyl-ottoman-cover-stone-patio.jpg', alt: 'Gray Castaway Covers marine vinyl ottoman cover on a stone patio' }
     ],
     'tables': [
       // Covered outdoor bar and grill island — before, then covered (two views)
-      { src: '/images/Tables/lbar-before.jpg', alt: 'L-shaped outdoor bar and grill island before a Castaway Cover', badge: 'Before' },
-      { src: '/images/Tables/lbar-after-1.jpg', alt: 'Same outdoor bar and grill island protected with a Castaway Cover', badge: 'After' },
-      { src: '/images/Tables/lbar-after-2.jpg', alt: 'Castaway Cover on an L-shaped outdoor bar, side view', badge: 'After' },
+      { src: '/images/Tables/castaway-covers-l-shaped-outdoor-bar-before-cover.jpg', alt: 'L-shaped outdoor bar and grill island before a Castaway Covers cover', badge: 'Before' },
+      { src: '/images/Tables/castaway-covers-tan-vinyl-l-shaped-bar-cover-covered-porch.jpg', alt: 'Same outdoor bar protected with a tan Castaway Covers custom cover', badge: 'After' },
+      { src: '/images/Tables/castaway-covers-tan-vinyl-l-shaped-bar-cover-side-view.jpg', alt: 'Tan Castaway Covers custom cover on an L-shaped outdoor bar, side view', badge: 'After' },
       // Blackstone grill on the deck — old worn cover, bare grill, then the new Castaway Cover
-      { src: '/images/Tables/grill-cover-before-old.jpg', alt: 'Blackstone grill under an old, worn, faded store-bought cover', badge: 'Before' },
-      { src: '/images/Tables/grill-cover-before-bare.jpg', alt: 'Blackstone grill on a deck with no cover', badge: 'Before' },
-      { src: '/images/Tables/grill-cover-after.jpg', alt: 'Same Blackstone grill protected with a tan custom Castaway Cover', badge: 'After' },
+      { src: '/images/Tables/castaway-covers-blackstone-grill-old-worn-cover-before.jpg', alt: 'Blackstone grill under an old, worn, faded store-bought cover', badge: 'Before' },
+      { src: '/images/Tables/castaway-covers-blackstone-grill-before-cover.jpg', alt: 'Blackstone grill on a deck with no cover', badge: 'Before' },
+      { src: '/images/Tables/castaway-covers-tan-vinyl-blackstone-grill-cover-after.jpg', alt: 'Same Blackstone grill protected with a tan custom Castaway Covers grill cover', badge: 'After' },
       // Bayfront grill island
-      { src: '/images/Tables/grill-before.jpg', alt: 'Stone grill island before a Castaway Cover', badge: 'Before' },
-      { src: '/images/Tables/grill-island.jpg', alt: 'Same grill island protected with Castaway Cover - Waterfront Deck', badge: 'After' },
-      { src: '/images/Tables/river-view.jpg', alt: 'Table Set Cover - River View', badge: 'After' },
+      { src: '/images/Tables/castaway-covers-stone-grill-island-before-cover-waterfront.jpg', alt: 'Stone grill island on a waterfront deck before a Castaway Covers cover', badge: 'Before' },
+      { src: '/images/Tables/castaway-covers-cream-vinyl-grill-island-cover-waterfront-deck.jpg', alt: 'Same grill island protected with a cream Castaway Covers cover on a waterfront deck', badge: 'After' },
+      { src: '/images/Tables/castaway-covers-cream-vinyl-table-set-cover-river-view.jpg', alt: 'Cream Castaway Covers table set cover on a deck with a river view', badge: 'After' },
       // Table with the yellow cover
-      { src: '/images/Tables/table4.jpg', alt: 'Table Cover - Scalloped Edge on Patio' },
+      { src: '/images/Tables/castaway-covers-tan-vinyl-table-cover-scalloped-edge-patio.jpg', alt: 'Tan Castaway Covers table cover with a scalloped edge on a patio' },
       // Lakefront teak table set — before, then covered in summer & winter
-      { src: '/images/Tablesets/tableset5.jpg', alt: 'Teak table set before a Castaway Cover', badge: 'Before' },
-      { src: '/images/Tables/tableset-lakefront.jpg', alt: 'Same table set protected with a Castaway Cover - Summer', badge: 'After' },
-      { src: '/images/Tablesets/tableset6.jpg', alt: 'Same table set protected with a Castaway Cover - Winter', badge: 'After' }
+      { src: '/images/Tablesets/castaway-covers-teak-table-set-before-cover-lakefront.jpg', alt: 'Teak table set on a lakefront patio before a Castaway Covers cover', badge: 'Before' },
+      { src: '/images/Tables/castaway-covers-tan-vinyl-table-set-cover-lakefront-patio.jpg', alt: 'Same table set protected with a tan Castaway Covers cover in summer', badge: 'After' },
+      { src: '/images/Tablesets/castaway-covers-tan-vinyl-table-set-cover-winter-snow.jpg', alt: 'Tan Castaway Covers table set cover protecting patio furniture in winter snow', badge: 'After' }
     ],
     'table-sets': [
-      { src: '/images/Tablesets/tableset6.jpg', alt: 'Table Set Cover - Winter Snow Protection' },
-      { src: '/images/Tablesets/tableset2.jpg', alt: 'Table Set Cover - Bungee System' },
-      { src: '/images/Tablesets/tableset4.jpg', alt: 'Table Set - Complete View' },
-      { src: '/images/Tablesets/tableset5.jpg', alt: 'Table Set - Additional View' }
+      { src: '/images/Tablesets/castaway-covers-tan-vinyl-table-set-cover-winter-snow.jpg', alt: 'Tan Castaway Covers table set cover protecting patio furniture in winter snow' },
+      { src: '/images/Tablesets/castaway-covers-tan-vinyl-table-set-cover-bungee-straps.jpg', alt: 'Tan Castaway Covers table set cover with a bungee strap system' },
+      { src: '/images/Tablesets/castaway-covers-vinyl-cover-sewn-carry-handle-detail.jpg', alt: 'Sewn carry handle on a Castaway Covers marine vinyl cover' },
+      { src: '/images/Tablesets/castaway-covers-teak-table-set-before-cover-lakefront.jpg', alt: 'Teak table set on a lakefront patio before a Castaway Covers cover' }
     ]
   };
   
