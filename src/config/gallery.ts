@@ -68,6 +68,11 @@ export const GALLERY_SECTIONS: GallerySection[] = [
         caption: 'Sectional cover, waterfront deck',
       },
       {
+        src: '/images/hero/castaway-covers-cognac-vinyl-sectional-cover-deck.webp',
+        alt: 'Cognac Castaway Covers marine vinyl sectional cover on a deck',
+        caption: 'Cognac sectional cover',
+      },
+      {
         src: '/images/Sofas-Loveseats/castaway-covers-tan-vinyl-sofa-cover-patio-pavers.jpg',
         alt: 'Tan Castaway Covers marine vinyl sofa cover on a paver patio',
         caption: 'Tan sofa cover',
