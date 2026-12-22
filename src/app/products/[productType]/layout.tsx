@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PRODUCT_PAGES } from '@/config/products';
 
 // Product types that should not be indexed by search engines.
 // /products/table-sets is a valid route but we're not actively selling
@@ -23,10 +24,17 @@ export async function generateMetadata(
       },
     };
   }
+  const canonical = `/products/${resolved.productType}`;
+  const page = PRODUCT_PAGES[resolved.productType];
+  if (!page) {
+    return { alternates: { canonical } };
+  }
   return {
-    alternates: {
-      canonical: `/products/${resolved.productType}`,
-    },
+    title: page.title,
+    description: page.description,
+    alternates: { canonical },
+    openGraph: { title: page.title, description: page.description, url: canonical, type: 'website' },
+    twitter: { card: 'summary_large_image', title: page.title, description: page.description },
   };
 }
 

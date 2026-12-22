@@ -99,25 +99,25 @@
   <!-- Product Pages -->
   <url>
     <loc>https://castawaycovers.com/products/chairs-recliners</loc>
-    <lastmod>2026-04-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://castawaycovers.com/products/sofas-loveseats</loc>
-    <lastmod>2026-04-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://castawaycovers.com/products/chaise-lounges</loc>
-    <lastmod>2026-04-20</lastmod>
+    <loc>https://castawaycovers.com/products/chaise-lounge</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://castawaycovers.com/products/tables</loc>
-    <lastmod>2026-04-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -125,7 +125,7 @@
   <!-- (page still renders but is noindex; add back here when relaunching) -->
   <url>
     <loc>https://castawaycovers.com/products/ottomans</loc>
-    <lastmod>2026-04-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

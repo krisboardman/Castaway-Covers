@@ -18,6 +18,12 @@ const nextConfig = {
         destination: '/products/tables',
         permanent: true,
       },
+      // One chaise page only. The calculator and add-ons use the singular slug.
+      {
+        source: '/products/chaise-lounges',
+        destination: '/products/chaise-lounge',
+        permanent: true,
+      },
       // Legacy WordPress / old-site URLs flagged by Google Search Console.
       // All 301 so link equity is preserved and Google drops the 404s from its index.
       {
