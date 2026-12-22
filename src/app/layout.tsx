@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     description: 'Custom-fit covers for your outdoor furniture with marine-grade materials',
     images: [
       {
-        url: 'https://castawaycovers.com/images-optimized/og-image.jpg',
+        url: 'https://castawaycovers.com/images-optimized/castaway-covers-custom-outdoor-furniture-covers-og.jpg',
         width: 1200,
         height: 630,
         alt: 'Castaway Covers - Premium Patio Furniture Protection',
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Castaway Covers - Premium Custom Patio Furniture Covers',
     description: 'Custom-fit covers for your outdoor furniture with marine-grade materials',
-    images: ['https://castawaycovers.com/images-optimized/og-image.jpg'],
+    images: ['https://castawaycovers.com/images-optimized/castaway-covers-custom-outdoor-furniture-covers-og.jpg'],
   },
   // NOTE: no site-wide canonical here. A canonical set in the root layout is
   // inherited by every page and tells Google all pages are duplicates of the

@@ -1,3 +1,5 @@
+import { imageRedirects } from './image-redirects.mjs';
+
 const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
@@ -9,6 +11,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      ...imageRedirects,
       // Tables and Table Sets merged into a single "Tables / Sets" page.
       {
         source: '/products/table-sets',

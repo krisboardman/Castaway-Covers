@@ -5,32 +5,32 @@ import Image from 'next/image';
 
 const slides = [
   {
-    image: '/images/hero/hero6-v2.webp',
+    image: '/images/hero/castaway-covers-tan-vinyl-l-shaped-bar-cover-porch-autumn.webp',
+    alt: 'Tan Castaway Covers marine vinyl cover custom fit to an L-shaped outdoor bar on a covered porch',
     title: 'Hard-to-Fit Covers, Made to Fit',
     subtitle: 'L-shaped bars, grill islands and tricky corners, measured in person and cut to fit.'
   },
   {
-    image: '/images/hero/hero1-v3.webp',
+    image: '/images/hero/castaway-covers-white-vinyl-grill-island-and-dining-table-cover-deck.webp',
+    alt: 'White Castaway Covers vinyl cover fitted over a grill island and dining table on a deck',
     title: 'Cut to Fit Your Layout',
     subtitle: 'A grill island that backs up to a dining table, measured and made to fit the space around it.'
   },
   {
-    image: '/images/hero/hero5.webp',
-    title: 'Protection Meets the View',
-    subtitle: 'Covers that blend into the scene so you never have to choose between protection and beauty.'
-  },
-  {
-    image: '/images/hero/hero2-v2.webp',
+    image: '/images/hero/castaway-covers-cognac-vinyl-sectional-cover-deck.webp',
+    alt: 'Cognac Castaway Covers marine vinyl sectional cover on a deck',
     title: 'Marine-Grade Luxury',
     subtitle: 'Heavy-duty vinyl that stays put and looks beautiful year after year'
   },
   {
-    image: '/images/hero/hero3.webp',
+    image: '/images/hero/castaway-covers-wicker-recliner-with-snap-strap-cover-detail.webp',
+    alt: 'Wicker recliner with a Castaway Covers cover and a close-up of its snap strap',
     title: 'Use Without Removing',
     subtitle: 'Innovative snap straps let you fold back covers for instant relaxing'
   },
   {
-    image: '/images/hero/hero9-grill.webp',
+    image: '/images/hero/castaway-covers-tan-vinyl-grill-cover-deck-railing.webp',
+    alt: 'Tan Castaway Covers custom grill cover on a deck beside a railing',
     title: 'Stop Struggling With Your Grill Cover',
     subtitle: 'Drape it on and hook the preset bungees to secure it. Custom-fit marine vinyl that comes off just as easily.'
   }
@@ -51,7 +51,7 @@ export default function HeroCarousel() {
         >
           <Image
             src={slide.image}
-            alt={slide.title}
+            alt={slide.alt}
             fill
             className="object-contain md:object-cover"
             priority={index === 0}
