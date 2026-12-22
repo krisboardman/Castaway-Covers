@@ -94,11 +94,6 @@ export const GALLERY_SECTIONS: GallerySection[] = [
         caption: 'Blue chair cover on a porch',
       },
       {
-        src: '/images/Chairs-Recliners/castaway-covers-black-vinyl-wicker-recliner-cover-after.jpg',
-        alt: 'Black Castaway Covers marine vinyl cover on a wicker recliner',
-        caption: 'Wicker recliner cover',
-      },
-      {
         src: '/images/gallery/castaway-covers-gray-vinyl-patio-chair-covers-umbrella-deck.webp',
         alt: 'Gray Castaway Covers patio chair covers on a deck under an umbrella',
         caption: 'Patio chair covers',
@@ -107,11 +102,6 @@ export const GALLERY_SECTIONS: GallerySection[] = [
         src: '/images/Chairs-Recliners/castaway-covers-gray-vinyl-chair-cover-bungee-straps.jpg',
         alt: 'Gray Castaway Covers chair cover with built-in bungee storage straps on a deck',
         caption: 'Chair cover with built-in bungee storage',
-      },
-      {
-        src: '/images/Ottomans/castaway-covers-gray-vinyl-ottoman-cover-stone-patio.jpg',
-        alt: 'Gray Castaway Covers marine vinyl ottoman cover on a stone patio',
-        caption: 'Ottoman cover',
       },
     ],
   },
@@ -138,11 +128,6 @@ export const GALLERY_SECTIONS: GallerySection[] = [
         src: '/images/Tablesets/castaway-covers-tan-vinyl-table-set-cover-winter-snow.jpg',
         alt: 'Tan Castaway Covers table set cover protecting patio furniture in winter snow',
         caption: 'Table set cover in winter snow',
-      },
-      {
-        src: '/images/Tablesets/castaway-covers-tan-vinyl-table-set-cover-bungee-straps.jpg',
-        alt: 'Tan Castaway Covers table set cover with a bungee strap system',
-        caption: 'Table set cover with bungees',
       },
     ],
   },
