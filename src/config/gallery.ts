@@ -76,7 +76,7 @@ export const GALLERY_SECTIONS: GallerySection[] = [
   },
   {
     id: 'chairs-and-chaises',
-    title: 'Chairs, Chaise Lounges & Ottomans',
+    title: 'Chairs & Chaise Lounges',
     photos: [
       {
         src: '/images/gallery/castaway-covers-slate-blue-vinyl-chaise-lounge-cover-bamboo-backdrop.webp',
