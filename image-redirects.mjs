@@ -13,7 +13,6 @@ export const imageRedirects = [
   { source: "/images/hero/hero1-v3.webp", destination: "/images/hero/castaway-covers-white-vinyl-grill-island-and-dining-table-cover-deck.webp", permanent: true },
   { source: "/images/hero/hero2-v2.webp", destination: "/images/hero/castaway-covers-cognac-vinyl-sectional-cover-deck.webp", permanent: true },
   { source: "/images/hero/hero3.webp", destination: "/images/hero/castaway-covers-wicker-recliner-with-snap-strap-cover-detail.webp", permanent: true },
-  { source: "/images/hero/hero5.webp", destination: "/images/hero/castaway-covers-blue-vinyl-sofa-and-chair-covers-fire-pit-river-deck.webp", permanent: true },
   { source: "/images/hero/hero6-v2.webp", destination: "/images/hero/castaway-covers-tan-vinyl-l-shaped-bar-cover-porch-autumn.webp", permanent: true },
   { source: "/images/hero/hero9-grill.webp", destination: "/images/hero/castaway-covers-tan-vinyl-grill-cover-deck-railing.webp", permanent: true },
   { source: "/images/homepage-features/feature2.webp", destination: "/images/homepage-features/castaway-covers-brass-grommet-and-snap-detail.webp", permanent: true },

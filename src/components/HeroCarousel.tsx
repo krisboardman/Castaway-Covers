@@ -17,12 +17,6 @@ const slides = [
     subtitle: 'A grill island that backs up to a dining table, measured and made to fit the space around it.'
   },
   {
-    image: '/images/hero/castaway-covers-blue-vinyl-sofa-and-chair-covers-fire-pit-river-deck.webp',
-    alt: 'Blue Castaway Covers sofa and chair covers around a fire pit on a deck overlooking a river',
-    title: 'Protection Meets the View',
-    subtitle: 'Covers that blend into the scene so you never have to choose between protection and beauty.'
-  },
-  {
     image: '/images/hero/castaway-covers-cognac-vinyl-sectional-cover-deck.webp',
     alt: 'Cognac Castaway Covers marine vinyl sectional cover on a deck',
     title: 'Marine-Grade Luxury',
