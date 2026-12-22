@@ -34,22 +34,7 @@ export const GALLERY_SECTIONS: GallerySection[] = [
       {
         src: '/images/Tables/castaway-covers-tan-vinyl-blackstone-grill-cover-after.jpg',
         alt: 'Tan Castaway Covers custom grill cover on a Blackstone grill on a deck',
-        caption: 'Custom Blackstone grill cover',
-      },
-      {
-        src: '/images/gallery/castaway-covers-tan-vinyl-grill-cover-deck.webp',
-        alt: 'Tan Castaway Covers marine vinyl grill cover on a deck in Monmouth County, NJ',
-        caption: 'Tan marine vinyl grill cover',
-      },
-      {
-        src: '/images/hero/castaway-covers-tan-vinyl-grill-cover-deck-railing.webp',
-        alt: 'Tan Castaway Covers custom grill cover on a deck beside a railing',
-        caption: 'Grill cover with preset bungees',
-      },
-      {
-        src: '/images/Tables/castaway-covers-cream-vinyl-grill-island-cover-waterfront-deck.jpg',
-        alt: 'Cream Castaway Covers cover protecting a grill island on a waterfront deck',
-        caption: 'Grill island cover, waterfront deck',
+        caption: 'Custom-fit grill cover',
       },
       {
         src: '/images/hero/castaway-covers-white-vinyl-grill-island-and-dining-table-cover-deck.webp',
@@ -87,11 +72,6 @@ export const GALLERY_SECTIONS: GallerySection[] = [
         alt: 'Navy blue Castaway Covers sofa and chair covers under a pergola',
         caption: 'Sofa and chair covers under a pergola',
       },
-      {
-        src: '/images/Sofas-Loveseats/castaway-covers-gray-vinyl-sofa-cover-bungee-straps-deck.jpg',
-        alt: 'Gray Castaway Covers sofa cover with built-in bungee storage straps on a deck',
-        caption: 'Sofa cover with built-in bungee straps',
-      },
     ],
   },
   {
@@ -114,6 +94,11 @@ export const GALLERY_SECTIONS: GallerySection[] = [
         caption: 'Blue chair cover on a porch',
       },
       {
+        src: '/images/Chairs-Recliners/castaway-covers-black-vinyl-wicker-recliner-cover-after.jpg',
+        alt: 'Black Castaway Covers marine vinyl cover on a wicker recliner',
+        caption: 'Wicker recliner cover',
+      },
+      {
         src: '/images/gallery/castaway-covers-gray-vinyl-patio-chair-covers-umbrella-deck.webp',
         alt: 'Gray Castaway Covers patio chair covers on a deck under an umbrella',
         caption: 'Patio chair covers',
@@ -134,11 +119,6 @@ export const GALLERY_SECTIONS: GallerySection[] = [
     id: 'tables-and-table-sets',
     title: 'Tables & Table Sets',
     photos: [
-      {
-        src: '/images/gallery/castaway-covers-blue-vinyl-table-cover-deck-railing.webp',
-        alt: 'Blue Castaway Covers marine vinyl table cover on a deck beside a round side table',
-        caption: 'Blue table cover',
-      },
       {
         src: '/images/gallery/castaway-covers-red-vinyl-bar-table-cover-patio.webp',
         alt: 'Red Castaway Covers marine vinyl bar table cover on a patio',
