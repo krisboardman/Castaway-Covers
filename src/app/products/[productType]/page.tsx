@@ -12,6 +12,7 @@ import ShopifyBuyButton from '@/components/ShopifyBuyButton';
 import { useCartStore } from '@/store/cartStore';
 import { getProductSchemaForType } from '@/lib/structured-data';
 import { MULTI_PIECE_NOTE } from '@/config/pricing';
+import { PRODUCT_PAGES } from '@/config/products';
 
 const measurementImages: Record<string, { main: string; curvedBack?: string; backrestThickness?: string }> = {
   'chairs-recliners': {
@@ -91,6 +92,8 @@ export default function ProductPage() {
   const params = useParams();
   const productType = params.productType as string;
   const productName = productTypes[productType as keyof typeof productTypes] || 'Custom Covers';
+  
+  const intro = PRODUCT_PAGES[productType]?.intro;
   
   const [mounted, setMounted] = useState(false);
   const [coverSKU, setCoverSKU] = useState('');
@@ -189,7 +192,9 @@ export default function ProductPage() {
       const editData = sessionStorage.getItem('editCartItem');
       if (editData) {
         const item = JSON.parse(editData);
-        if (item.productType === productType) {
+        // Older cart items may use the retired plural chaise URL.
+        const itemType = item.productType === 'chaise-lounges' ? 'chaise-lounge' : item.productType;
+        if (itemType === productType) {
           // Load all the saved data
           setCoverSKU(item.coverSKU);
           setCoverVariantId(item.coverVariantId);
@@ -291,12 +296,21 @@ export default function ProductPage() {
     window.location.href = '/cart';
   };
 
-  // Prevent hydration mismatch
+  // Prevent hydration mismatch. This is also the HTML search engines receive
+  // first, so it carries the page's own heading, intro and photos.
   if (!mounted) {
     return (
       <div className="min-h-screen py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-8">Loading...</h1>
+          <h1 className="text-3xl font-bold text-gray-900 mb-3">{productName}</h1>
+          {intro && <p className="text-gray-600 max-w-3xl mb-8">{intro}</p>}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {getGalleryImages(productType).slice(0, 4).map((image) => (
+              <div key={image.src} className="relative aspect-square rounded-lg overflow-hidden bg-gray-100">
+                <Image src={image.src} alt={image.alt} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     );
@@ -363,7 +377,8 @@ export default function ProductPage() {
           <span className="font-medium">Back to Design</span>
         </button>
         
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">{productName}</h1>
+        <h1 className="text-3xl font-bold text-gray-900 mb-3">{productName}</h1>
+        {intro && <p className="text-gray-600 max-w-3xl mb-8">{intro}</p>}
 
         {/* Premium Features Banner - Prominent CTA */}
         <div className="mb-8 bg-gradient-to-r from-brand-teal to-teal-600 rounded-xl shadow-lg overflow-hidden">
