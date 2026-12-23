@@ -40,7 +40,7 @@ export default function ReturnsPage() {
               <p className="text-gray-700 mb-4">If you receive a damaged or defective product:</p>
               <ol className="list-decimal list-inside text-gray-700 space-y-2">
                 <li>Contact us within 7 days of delivery at support@castawaycovers.com</li>
-                <li>Include photos of the issue and your order number</li>
+                <li>Include photos of the issue, your name, and your address</li>
                 <li>We'll review and respond within 48 hours</li>
               </ol>
             </section>
