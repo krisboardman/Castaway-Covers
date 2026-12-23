@@ -56,7 +56,7 @@ export default function ShippingPage() {
             <section className="mb-8">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Damaged or Lost Shipments</h2>
               <p className="text-gray-700">
-                If your order arrives damaged or doesn't arrive, contact us immediately at support@castawaycovers.com with your order number and we'll make it right.
+                If your order arrives damaged or doesn't arrive, contact us immediately at support@castawaycovers.com with your name and address and we'll make it right.
               </p>
             </section>
 

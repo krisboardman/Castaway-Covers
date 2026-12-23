@@ -48,12 +48,12 @@ export default function WarrantyPage() {
                   <strong>Document the Issue:</strong> Take clear photos of the defect or damage
                 </li>
                 <li>
-                  <strong>Gather Information:</strong> Have your order number and purchase date ready
+                  <strong>Gather Information:</strong> Have your name, address, and purchase date ready
                 </li>
                 <li>
                   <strong>Contact Us:</strong> Email support@castawaycovers.com with:
                   <ul className="list-disc list-inside ml-4 mt-2 space-y-1">
-                    <li>Order number</li>
+                    <li>Name and address</li>
                     <li>Description of the issue</li>
                     <li>Photos of the defect</li>
                     <li>Photos of the entire cover</li>

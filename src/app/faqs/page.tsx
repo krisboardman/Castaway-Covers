@@ -215,7 +215,7 @@ export default function FAQsPage() {
                     How do I file a warranty claim?
                   </h3>
                   <p className="text-gray-700">
-                    Email support@castawaycovers.com with your order number, description of the issue, and photos. We'll review your claim within 2-3 business days and provide a resolution.
+                    Email support@castawaycovers.com with your name, address, description of the issue, and photos. We'll review your claim within 2-3 business days and provide a resolution.
                   </p>
                 </div>
               </div>
