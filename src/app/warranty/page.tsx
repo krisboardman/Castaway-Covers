@@ -24,6 +24,7 @@ export default function WarrantyPage() {
               <ul className="list-disc list-inside text-gray-700 space-y-2">
                 <li>Fabric defects including premature wear, tearing, or degradation</li>
                 <li>Stitching and seam failures</li>
+                <li>Grommet failure, such as pulling out or breaking</li>
                 <li>Snap, handle, or magnet malfunctions</li>
               </ul>
             </section>
@@ -32,8 +33,11 @@ export default function WarrantyPage() {
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">What's Not Covered</h2>
               <ul className="list-disc list-inside text-gray-700 space-y-2">
                 <li>Normal wear and tear</li>
+                <li>Normal fading or color change from sun and weather</li>
+                <li>Normal stretching or wear of bungees, shock cords, and sandbags</li>
                 <li>Damage from misuse, abuse, or neglect</li>
                 <li>Damage from extreme weather events (hurricanes, tornadoes, etc.)</li>
+                <li>Damage from heat or open flame, including grills, fire pits, and patio heaters</li>
                 <li>Damage from sharp objects or abrasive surfaces</li>
                 <li>Unauthorized modifications or repairs</li>
                 <li>Damage from improper storage or installation</li>
