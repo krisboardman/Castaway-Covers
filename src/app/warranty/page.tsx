@@ -1,4 +1,10 @@
 import { generateMetadata as generateMeta } from "@/lib/metadata";
+import {
+  WARRANTY_HEADLINE,
+  WARRANTY_SUMMARY,
+  WARRANTY_COVERED,
+  WARRANTY_NOT_COVERED,
+} from "@/config/warranty";
 
 export const metadata = generateMeta('warranty');
 export default function WarrantyPage() {
@@ -12,9 +18,9 @@ export default function WarrantyPage() {
             <section className="mb-8">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Our Warranty Promise</h2>
               <div className="bg-green-50 p-6 rounded-md mb-4">
-                <h3 className="text-xl font-bold text-gray-900 mb-2">2-Year Limited Warranty</h3>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">{WARRANTY_HEADLINE}</h3>
                 <p className="text-gray-700">
-                  Castaway Covers are warranted against defects in materials and workmanship for 2 years from purchase date.
+                  {WARRANTY_SUMMARY}
                 </p>
               </div>
             </section>
@@ -22,26 +28,18 @@ export default function WarrantyPage() {
             <section className="mb-8">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">What's Covered</h2>
               <ul className="list-disc list-inside text-gray-700 space-y-2">
-                <li>Fabric defects including premature wear, tearing, or degradation</li>
-                <li>Stitching and seam failures</li>
-                <li>Grommet failure, such as pulling out or breaking</li>
-                <li>Snap, handle, or magnet malfunctions</li>
+                {WARRANTY_COVERED.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
               </ul>
             </section>
 
             <section className="mb-8">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">What's Not Covered</h2>
               <ul className="list-disc list-inside text-gray-700 space-y-2">
-                <li>Normal wear and tear</li>
-                <li>Normal fading or color change from sun and weather</li>
-                <li>Normal stretching or wear of bungees, shock cords, and sandbags</li>
-                <li>Damage from misuse, abuse, or neglect</li>
-                <li>Damage from extreme weather events (hurricanes, tornadoes, etc.)</li>
-                <li>Damage from heat or open flame, including grills, fire pits, and patio heaters</li>
-                <li>Damage from sharp objects or abrasive surfaces</li>
-                <li>Unauthorized modifications or repairs</li>
-                <li>Damage from improper storage or installation</li>
-                <li>Mold or mildew due to improper ventilation</li>
+                {WARRANTY_NOT_COVERED.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
               </ul>
             </section>
 
