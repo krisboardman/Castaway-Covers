@@ -854,6 +854,9 @@ const getGalleryImages = (productType: string, selectedColor?: string) => {
       { src: '/images/Tables/castaway-covers-stone-grill-island-before-cover-waterfront.jpg', alt: 'Stone grill island on a waterfront deck before a Castaway Covers cover', badge: 'Before' },
       { src: '/images/Tables/castaway-covers-cream-vinyl-grill-island-cover-waterfront-deck.jpg', alt: 'Same grill island protected with a cream Castaway Covers cover on a waterfront deck', badge: 'After' },
       { src: '/images/Tables/castaway-covers-cream-vinyl-table-set-cover-river-view.jpg', alt: 'Cream Castaway Covers table set cover on a deck with a river view', badge: 'After' },
+      // Fire pit table — bare, then covered
+      { src: '/images/Tables/castaway-covers-fire-pit-table-before-cover.jpg', alt: 'Fire pit table on a deck before a Castaway Covers cover', badge: 'Before' },
+      { src: '/images/Tables/castaway-covers-gray-vinyl-fire-pit-table-cover-deck.jpg', alt: 'Same fire pit table protected with a gray Castaway Covers marine vinyl cover', badge: 'After' },
       // Table with the yellow cover
       { src: '/images/Tables/castaway-covers-tan-vinyl-table-cover-scalloped-edge-patio.jpg', alt: 'Tan Castaway Covers table cover with a scalloped edge on a patio' },
       // Lakefront teak table set — before, then covered in summer & winter

@@ -115,6 +115,11 @@ export const GALLERY_SECTIONS: GallerySection[] = [
         caption: 'Red bar table cover',
       },
       {
+        src: '/images/Tables/castaway-covers-gray-vinyl-fire-pit-table-cover-deck.jpg',
+        alt: 'Gray Castaway Covers marine vinyl cover on a fire pit table on a deck',
+        caption: 'Fire pit table cover',
+      },
+      {
         src: '/images/Tables/castaway-covers-tan-vinyl-table-cover-scalloped-edge-patio.jpg',
         alt: 'Tan Castaway Covers table cover with a scalloped edge on a patio',
         caption: 'Table cover with a scalloped edge',
