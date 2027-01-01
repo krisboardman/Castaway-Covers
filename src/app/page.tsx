@@ -10,6 +10,7 @@ import MeasurementCTA from "@/components/MeasurementCTA";
 import ServiceSteps from "@/components/ServiceSteps";
 import ServiceAreaSection from "@/components/ServiceAreaSection";
 import Testimonials from "@/components/Testimonials";
+import { PRICE_GUIDE } from "@/config/pricing";
 
 export const metadata = generateMeta('home');
 
@@ -46,6 +47,7 @@ export default function Home() {
             >
               Design My Cover
             </Link>
+            <p className="mt-3 text-sm text-gray-600">{PRICE_GUIDE}</p>
           </div>
         </div>
       </section>

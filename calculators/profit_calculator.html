@@ -204,7 +204,7 @@
             <input id="targetMargin" type="number" value="50" step="5" min="0" max="95" />
           </label>
         </div>
-        <div class="note">Website price is yards x the furniture type's rate: $65/yd tables and ottomans, $70/yd chairs, sofas, chaises and table sets. Sectionals and grill islands are custom quotes. Orders under $350 are billed at $350.</div>
+        <div class="note">Website price is yards x the furniture type's rate: $75/yd for every type, and no cover is priced under $225. Sectionals and grill islands are custom quotes.</div>
       </div>
     </div>
 
@@ -271,16 +271,16 @@
 // your hours per step, and the website's $/yard rate; null rate = custom quote)
 const BASIC_HOURS = { ccTravelHours: 0.5, ccDesignHours: 0.5, ccBuildHours: 1, ccInstallHours: 0.5 };
 const PRESETS = {
-  chair:     { label: 'Chair',                mfgHours: 0.75, grommetQty: 2, snapsCost: 2, centerSnapsCost: 0, bungeeQty: 2, ...BASIC_HOURS, retailRate: 70 },
-  sofa:      { label: 'Sofa',                 mfgHours: 1,    grommetQty: 2, snapsCost: 2, centerSnapsCost: 0, bungeeQty: 2, ...BASIC_HOURS, retailRate: 70 },
-  chaise:    { label: 'Chaise Lounge',        mfgHours: 0.5,  grommetQty: 2, snapsCost: 3, centerSnapsCost: 0, bungeeQty: 2, ...BASIC_HOURS, retailRate: 70 },
-  table:     { label: 'Table',                mfgHours: 0.5,  grommetQty: 2, snapsCost: 3, centerSnapsCost: 0, bungeeQty: 2, ...BASIC_HOURS, retailRate: 65 },
-  ottoman:   { label: 'Ottoman',              mfgHours: 0.5,  grommetQty: 2, snapsCost: 3, centerSnapsCost: 0, bungeeQty: 2, ...BASIC_HOURS, retailRate: 65 },
-  tableset:  { label: 'Table Set',            mfgHours: 0.5,  grommetQty: 2, snapsCost: 3, centerSnapsCost: 0, bungeeQty: 2, ...BASIC_HOURS, retailRate: 70 },
+  chair:     { label: 'Chair',                mfgHours: 0.75, grommetQty: 2, snapsCost: 2, centerSnapsCost: 0, bungeeQty: 2, ...BASIC_HOURS, retailRate: 75 },
+  sofa:      { label: 'Sofa',                 mfgHours: 1,    grommetQty: 2, snapsCost: 2, centerSnapsCost: 0, bungeeQty: 2, ...BASIC_HOURS, retailRate: 75 },
+  chaise:    { label: 'Chaise Lounge',        mfgHours: 0.5,  grommetQty: 2, snapsCost: 3, centerSnapsCost: 0, bungeeQty: 2, ...BASIC_HOURS, retailRate: 75 },
+  table:     { label: 'Table',                mfgHours: 0.5,  grommetQty: 2, snapsCost: 3, centerSnapsCost: 0, bungeeQty: 2, ...BASIC_HOURS, retailRate: 75 },
+  ottoman:   { label: 'Ottoman',              mfgHours: 0.5,  grommetQty: 2, snapsCost: 3, centerSnapsCost: 0, bungeeQty: 2, ...BASIC_HOURS, retailRate: 75 },
+  tableset:  { label: 'Table Set',            mfgHours: 0.5,  grommetQty: 2, snapsCost: 3, centerSnapsCost: 0, bungeeQty: 2, ...BASIC_HOURS, retailRate: 75 },
   sectional: { label: 'Sectional',            mfgHours: 1.5,  grommetQty: 2, snapsCost: 3, centerSnapsCost: 0, bungeeQty: 2, ccTravelHours: 1, ccDesignHours: 2, ccBuildHours: 3, ccInstallHours: 1, retailRate: null },
   grill:     { label: 'Grill / Grill Island', mfgHours: 1,    grommetQty: 2, snapsCost: 3, centerSnapsCost: 0, bungeeQty: 2, ccTravelHours: 1, ccDesignHours: 3, ccBuildHours: 4, ccInstallHours: 1, retailRate: null }
 };
-const ORDER_MINIMUM = 350;
+const COVER_MINIMUM = 225;
 
 const DEFAULTS = {
   furnitureType: 'chair',
@@ -442,7 +442,7 @@ function compute() {
     <div class="row"><span>Suggested price for ${c.targetMargin}% margin</span><strong class="green">${fmt(c.suggestedPrice)}</strong></div>
     <div class="row"><span>Profit at suggested price</span><strong>${fmt(c.suggestedPrice - c.totalCost)}</strong></div>
     <div class="note">${c.retailRate
-      ? `Website price: ${c.fabricYards} yards x $${c.retailRate}/yd = <strong>${fmt(c.fabricYards * c.retailRate)}</strong>${c.fabricYards * c.retailRate < ORDER_MINIMUM ? ` (billed at the ${fmt(ORDER_MINIMUM)} minimum if it's the whole order)` : ''}.`
+      ? `Website price: ${c.fabricYards} yards x $${c.retailRate}/yd = <strong>${fmt(Math.max(COVER_MINIMUM, c.fabricYards * c.retailRate))}</strong>${c.fabricYards * c.retailRate < COVER_MINIMUM ? ` (raised to the ${fmt(COVER_MINIMUM)} per-cover minimum)` : ''}.`
       : `${c.typeLabel} covers are custom quotes on the website, so use the suggested price above.`} Your current price of ${fmt(c.sellingPrice)} gives you a ${fmtPct(c.margin)} margin.</div>
   `;
 

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { generateMetadata as generateMeta } from "@/lib/metadata";
 import MeasurementPromoBadge from "@/components/MeasurementPromoBadge";
 import { MEASUREMENT_PROMO_ACTIVE } from "@/config/site";
+import { PRICE_GUIDE } from "@/config/pricing";
 
 export const metadata = generateMeta('design');
 
@@ -58,6 +59,7 @@ export default function DesignPage() {
           <p className="text-lg text-gray-600">
             Select your furniture below to start customizing your perfect-fit cover
           </p>
+          <p className="mt-2 text-sm text-gray-600">{PRICE_GUIDE}</p>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

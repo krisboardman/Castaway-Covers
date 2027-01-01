@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { trackLead } from '@/lib/analytics';
 
 export default function ContactPage() {
   const [showSuccess, setShowSuccess] = useState(false);
@@ -31,6 +32,7 @@ export default function ContactPage() {
       });
 
       if (response.ok) {
+        trackLead('contact');
         // Show success message
         setShowSuccess(true);
         

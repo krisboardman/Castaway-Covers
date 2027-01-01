@@ -60,7 +60,7 @@ export default function HeroCarousel() {
           
           {/* Text content (only if slide has text) */}
           {(slide.title || slide.subtitle) && (
-            <div className="absolute bottom-0 left-0 right-0 p-4 md:p-16 bg-gradient-to-t from-black/60 via-black/20 to-transparent">
+            <div className="absolute bottom-0 left-0 right-0 p-4 pb-10 md:p-16bg-gradient-to-t from-black/60 via-black/20 to-transparent">
               <h2 className="text-2xl md:text-6xl font-bold text-white mb-1 md:mb-3 drop-shadow-lg">
                 {slide.title}
               </h2>

@@ -80,6 +80,12 @@ export default function Header() {
                 </span>
               )}
             </Link>
+            <a
+              href="sms:+17326390162"
+              className="text-sm font-semibold text-brand-teal border border-brand-teal rounded-full px-3 py-1.5 whitespace-nowrap hover:bg-brand-teal/10"
+            >
+              Text us
+            </a>
             <button
               type="button"
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}

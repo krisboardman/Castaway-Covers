@@ -11,7 +11,7 @@ import ColorSelector from '@/components/ColorSelector';
 import ShopifyBuyButton from '@/components/ShopifyBuyButton';
 import { useCartStore } from '@/store/cartStore';
 import { getProductSchemaForType } from '@/lib/structured-data';
-import { MULTI_PIECE_NOTE } from '@/config/pricing';
+import { MULTI_PIECE_NOTE, PRICE_GUIDE } from '@/config/pricing';
 import { PRODUCT_PAGES } from '@/config/products';
 
 const measurementImages: Record<string, { main: string; curvedBack?: string; backrestThickness?: string }> = {
@@ -378,32 +378,8 @@ export default function ProductPage() {
         </button>
         
         <h1 className="text-3xl font-bold text-gray-900 mb-3">{productName}</h1>
-        {intro && <p className="text-gray-600 max-w-3xl mb-8">{intro}</p>}
-
-        {/* Premium Features Banner - Prominent CTA */}
-        <div className="mb-8 bg-gradient-to-r from-brand-teal to-teal-600 rounded-xl shadow-lg overflow-hidden">
-          <div className="px-6 py-5 sm:px-8 sm:py-6">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="text-center sm:text-left">
-                <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">
-                  Why Choose Castaway Covers?
-                </h2>
-                <p className="text-white/90 text-sm sm:text-base">
-                  Discover our premium features: marine-grade snaps, weather-rated grommets, durable bungee systems, and more.
-                </p>
-              </div>
-              <a
-                href="/features"
-                className="flex-shrink-0 inline-flex items-center bg-white text-brand-teal px-6 py-3 rounded-lg font-semibold text-base hover:bg-gray-100 transition-all shadow-md hover:shadow-lg group"
-              >
-                View Craftsmanship Details
-                <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
+        {intro && <p className="text-gray-600 max-w-3xl mb-3">{intro}</p>}
+        <p className="text-sm font-semibold text-gray-800 mb-6">{PRICE_GUIDE}</p>
 
         {/* Product Gallery with new layout */}
         <MainProductImage
@@ -499,9 +475,6 @@ export default function ProductPage() {
             </div>
           </div>
         )}
-
-        {/* In-Home Measurement Service CTA — right where measuring begins */}
-        <MeasurementCTA className="mt-8" />
 
         {isSofaSectional || isGrillIsland ? (
           /* Sectionals and grill islands: no self-serve calculator — route to a custom quote. */
@@ -784,6 +757,34 @@ export default function ProductPage() {
         </div>
         </>
         )}
+
+        {/* Measurement service and craftsmanship sit after the order form so the
+            measurement boxes come sooner on phones */}
+        <MeasurementCTA className="mt-8" />
+
+        <div className="mt-8 bg-gradient-to-r from-brand-teal to-teal-600 rounded-xl shadow-lg overflow-hidden">
+          <div className="px-6 py-5 sm:px-8 sm:py-6">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="text-center sm:text-left">
+                <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">
+                  Why Choose Castaway Covers?
+                </h2>
+                <p className="text-white/90 text-sm sm:text-base">
+                  Discover our premium features: marine-grade snaps, weather-rated grommets, durable bungee systems, and more.
+                </p>
+              </div>
+              <a
+                href="/features"
+                className="flex-shrink-0 inline-flex items-center bg-white text-brand-teal px-6 py-3 rounded-lg font-semibold text-base hover:bg-gray-100 transition-all shadow-md hover:shadow-lg group"
+              >
+                View Craftsmanship Details
+                <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
