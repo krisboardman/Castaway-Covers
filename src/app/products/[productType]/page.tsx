@@ -574,7 +574,7 @@ export default function ProductPage() {
             {ONLINE_ORDERING ? (
               <p>You&apos;ll be able to upload photos of your furniture at checkout — we personally review every order and will reach out if anything looks off before charging you.</p>
             ) : (
-              <p>Rough numbers are fine for a price range. Text a photo to <a href="sms:+17326390162" className="underline font-semibold">732-639-0162</a> and we&apos;ll check it with you.</p>
+              <p>Rough numbers are fine for a price range. You can add photos when you request your exact quote, and we&apos;ll check them with you.</p>
             )}
           </div>
         </div>

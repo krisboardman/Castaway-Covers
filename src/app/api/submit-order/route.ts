@@ -177,13 +177,15 @@ www.castawaycovers.com
       );
 
       // Email to you (the business owner) - WITH PHOTOS
-      await resend.emails.send({
+      const { error: ownerEmailError } = await resend.emails.send({
         from: SENDER_ADDRESS,
         to: process.env.NOTIFICATION_EMAIL || 'support@castawaycovers.com',
         subject: `New Order from ${customerInfo.name} - $${totalPrice.toFixed(2)}${photos.length > 0 ? ` (${photos.length} photo${photos.length > 1 ? 's' : ''} attached)` : ''}`,
         text: emailToYou,
         attachments: attachments.length > 0 ? attachments : undefined,
       });
+      // Resend reports a rejected email in `error` rather than throwing.
+      if (ownerEmailError) throw ownerEmailError;
 
       // Email to customer
       await resend.emails.send({
