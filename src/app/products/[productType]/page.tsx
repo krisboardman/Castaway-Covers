@@ -557,7 +557,7 @@ export default function ProductPage() {
               <a href="#estimate" className="mt-4 block bg-white rounded-lg shadow p-4 text-center border-2 border-brand-teal">
                 <span className="block text-sm text-gray-600">Estimated price</span>
                 <span className="block text-3xl font-bold text-gray-900">${range.low.toLocaleString('en-US')} to ${range.high.toLocaleString('en-US')}</span>
-                <span className="block text-sm font-semibold text-brand-teal mt-1">Request your exact quote ↓</span>
+                <span className="block text-sm font-semibold text-brand-teal mt-1">📷 Add photos and request your exact quote ↓</span>
               </a>
             )}
           </div>
@@ -574,7 +574,7 @@ export default function ProductPage() {
             {ONLINE_ORDERING ? (
               <p>You&apos;ll be able to upload photos of your furniture at checkout — we personally review every order and will reach out if anything looks off before charging you.</p>
             ) : (
-              <p>Rough numbers are fine for a price range. You can add photos when you request your exact quote, and we&apos;ll check them with you.</p>
+              <p>Rough numbers are fine for a price range. After you see it, you can <a href="#estimate" className="underline font-semibold">add photos and ask for an exact quote</a>, and we&apos;ll check your numbers.</p>
             )}
           </div>
         </div>
@@ -705,7 +705,7 @@ export default function ProductPage() {
         <div id="estimate" className="mt-8 max-w-2xl mx-auto bg-white p-6 md:p-8 rounded-xl shadow-sm scroll-mt-24">
           {!range && (
             <p className="text-center text-gray-700">
-              Enter your measurements above and tap &ldquo;See my price range&rdquo;.
+              Enter your measurements above and tap &ldquo;See my price range&rdquo;. Then you can add photos and ask for an exact quote.
             </p>
           )}
           <QuoteRequest

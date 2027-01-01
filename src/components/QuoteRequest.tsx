@@ -130,6 +130,15 @@ export default function QuoteRequest({
       ) : (
         <form onSubmit={send} className="mt-5 space-y-3">
           <p className="font-semibold text-gray-900">Want an exact quote?</p>
+          {/* First in the form, and boxed, so it isn't missed. */}
+          <label className="block cursor-pointer rounded-lg border-2 border-dashed border-brand-teal bg-brand-teal/5 p-4">
+            <span className="block font-semibold text-gray-900">📷 Add photos of your furniture</span>
+            <span className="block text-sm text-gray-600 mb-2">Optional, up to 3</span>
+            <input type="file" accept="image/jpeg,image/png" multiple onChange={choosePhotos} className="block w-full text-sm" />
+            {preparing && <span className="block text-sm text-gray-600 mt-2">Preparing photos…</span>}
+            {photos.length > 0 && <span className="block text-sm font-medium text-green-700 mt-2">{photos.length} photo{photos.length > 1 ? 's' : ''} ready</span>}
+            {photoNote && <span className="block text-sm font-medium text-red-700 mt-2" role="alert">{photoNote}</span>}
+          </label>
           <div className="grid sm:grid-cols-2 gap-3">
             <input required aria-label="Name" placeholder="Name" className={inputClass} value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} />
             <input required type="email" aria-label="Email" placeholder="Email" className={inputClass} value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} />
@@ -137,13 +146,6 @@ export default function QuoteRequest({
             <input aria-label="Town (optional)" placeholder="Town (optional)" className={inputClass} value={contact.town} onChange={(e) => setContact({ ...contact, town: e.target.value })} />
           </div>
           <textarea aria-label="Anything else (optional)" placeholder="Anything else? (optional)" rows={3} className={inputClass} value={contact.notes} onChange={(e) => setContact({ ...contact, notes: e.target.value })} />
-          <label className="block text-sm font-medium text-gray-700">
-            Photos of your furniture (optional, up to 3)
-            <input type="file" accept="image/jpeg,image/png" multiple onChange={choosePhotos} className={`mt-1 ${inputClass} text-sm`} />
-          </label>
-          {preparing && <p className="text-sm text-gray-600">Preparing photos…</p>}
-          {photos.length > 0 && <p className="text-sm text-gray-600">{photos.length} photo{photos.length > 1 ? 's' : ''} ready</p>}
-          {photoNote && <p className="text-sm font-medium text-red-700" role="alert">{photoNote}</p>}
           {status === 'failed' && (
             <p className="text-sm font-medium text-red-700" role="alert">
               That didn&apos;t send. Please try again or text us at 732-639-0162.
