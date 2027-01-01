@@ -3,6 +3,7 @@
 import { useCartStore } from '@/store/cartStore';
 import { getMeasurementLabel } from '@/lib/measurement-labels';
 import { ORDER_MINIMUM, MULTI_PIECE_NOTE } from '@/config/pricing';
+import { trackLead } from '@/lib/analytics';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
@@ -168,6 +169,7 @@ export default function CartPage() {
       const data = await response.json();
 
       if (data.success) {
+        trackLead('order');
         // Clear cart after successful submission
         clearCart();
 

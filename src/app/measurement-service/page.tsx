@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { trackLead } from '@/lib/analytics';
 import Link from 'next/link';
 import MeasurementPromoBadge from '@/components/MeasurementPromoBadge';
 import { MEASUREMENT_PROMO_ACTIVE } from '@/config/site';
@@ -9,8 +10,6 @@ type ServiceType = 'in-home' | 'virtual';
 
 export default function MeasurementServicePage() {
   const [serviceType, setServiceType] = useState<ServiceType>('in-home');
-  const [isNearRumson, setIsNearRumson] = useState<boolean | null>(null);
-  const [checkingLocation, setCheckingLocation] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const isVirtual = serviceType === 'virtual';
   const [formData, setFormData] = useState({
@@ -26,44 +25,6 @@ export default function MeasurementServicePage() {
     preferredTime: '',
     notes: ''
   });
-
-  // Check if user is near Rumson (within ~10 miles)
-  useEffect(() => {
-    if (navigator.geolocation) {
-      setCheckingLocation(true);
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const rumsonLat = 40.3723;
-          const rumsonLng = -74.0018;
-          const distance = calculateDistance(
-            position.coords.latitude,
-            position.coords.longitude,
-            rumsonLat,
-            rumsonLng
-          );
-          setIsNearRumson(distance <= 10);
-          setCheckingLocation(false);
-        },
-        () => {
-          // If geolocation fails, show the form anyway
-          setCheckingLocation(false);
-        }
-      );
-    }
-  }, []);
-
-  // Calculate distance between two points
-  const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2: number) => {
-    const R = 3959; // Radius of Earth in miles
-    const dLat = (lat2 - lat1) * Math.PI / 180;
-    const dLon = (lon2 - lon1) * Math.PI / 180;
-    const a = 
-      Math.sin(dLat/2) * Math.sin(dLat/2) +
-      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-      Math.sin(dLon/2) * Math.sin(dLon/2);
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-    return R * c;
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -96,6 +57,7 @@ export default function MeasurementServicePage() {
       });
 
       if (response.ok) {
+        trackLead('measurement');
         // Show success message
         setShowSuccess(true);
         
@@ -143,23 +105,6 @@ export default function MeasurementServicePage() {
             <p className="text-lg text-gray-600 mb-2">
               Let us take the guesswork out of ordering your custom covers
             </p>
-            {!isVirtual && isNearRumson === true && (
-              <div className="inline-block bg-green-50 text-green-800 px-4 py-2 rounded-full text-sm font-semibold mt-2">
-                ✓ Great news! You're in our in-home service area
-              </div>
-            )}
-            {!isVirtual && isNearRumson === false && (
-              <div className="mt-2 inline-block bg-yellow-50 text-yellow-800 px-4 py-2 rounded-full text-sm font-semibold">
-                ⚠️ You may be outside our in-home service area —{' '}
-                <button
-                  type="button"
-                  onClick={() => setServiceType('virtual')}
-                  className="underline hover:text-yellow-900"
-                >
-                  book a virtual measurement instead
-                </button>
-              </div>
-            )}
             {MEASUREMENT_PROMO_ACTIVE && (
               <div className="mt-4 flex justify-center">
                 <MeasurementPromoBadge />

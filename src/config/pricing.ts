@@ -18,6 +18,10 @@ export const MULTI_PIECE_NOTE =
 // Orders below this are billed at the minimum.
 export const ORDER_MINIMUM = 350;
 
+// Shown to visitors before they measure anything.
+export const PRICE_GUIDE =
+  `Orders start at $${ORDER_MINIMUM}. Sectionals and full sets usually run $800 to $1,800.`;
+
 export function pricePerYard(productType: string, coverType?: 'table' | 'set' | 'grill'): number {
   switch (productType) {
     case 'chairs-recliners': return PRICE_PER_YARD.chair;

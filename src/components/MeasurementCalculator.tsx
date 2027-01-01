@@ -518,19 +518,6 @@ const MeasurementCalculator: React.FC<MeasurementCalculatorProps> = ({ productTy
         </div>
       </div>
 
-      {/* Important measurement warning */}
-      <div className="mb-4 p-4 bg-yellow-50 border border-yellow-200 rounded-md">
-        <p className="text-sm font-semibold text-yellow-800 mb-1">
-          ⚠️ Important: Custom Cover Measurement Notice
-        </p>
-        <p className="text-sm text-yellow-700">
-          We manufacture exactly to the dimensions you provide. Please double-check all measurements before ordering.
-          We recommend measuring twice to ensure accuracy. We cannot accept returns for covers that don't fit due to
-          incorrect measurements provided at checkout.{' '}
-          <a href="/contact" className="underline hover:text-yellow-900">Contact us</a> if you have any questions on measuring.
-        </p>
-      </div>
-      
       <div className="grid grid-cols-2 gap-4 mb-4">
         {config.fields.map((field) => {
           const warning = getMeasurementWarning(productType, field, measurements[field]);
@@ -650,6 +637,19 @@ const MeasurementCalculator: React.FC<MeasurementCalculatorProps> = ({ productTy
           )}
         </div>
       )}
+
+      {/* Important measurement warning — below the boxes so they come sooner on phones */}
+      <div className="mb-4 p-4 bg-yellow-50 border border-yellow-200 rounded-md">
+        <p className="text-sm font-semibold text-yellow-800 mb-1">
+          ⚠️ Important: Custom Cover Measurement Notice
+        </p>
+        <p className="text-sm text-yellow-700">
+          We manufacture exactly to the dimensions you provide. Please double-check all measurements before ordering.
+          We recommend measuring twice to ensure accuracy. We cannot accept returns for covers that don't fit due to
+          incorrect measurements provided at checkout.{' '}
+          <a href="/contact" className="underline hover:text-yellow-900">Contact us</a> if you have any questions on measuring.
+        </p>
+      </div>
 
       <button
         onClick={handleCalculate}

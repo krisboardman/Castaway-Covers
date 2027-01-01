@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MeasurementBanner from "@/components/MeasurementBanner";
 import { CartProvider } from "@/providers/cart-provider";
+import ContactClickTracking from "@/components/ContactClickTracking";
 
 const poppins = Poppins({
   weight: ['400', '500', '600', '700'],
@@ -79,13 +80,15 @@ export default function RootLayout({
           </main>
           <Footer />
         </CartProvider>
+        <ContactClickTracking />
         {/* Google Analytics — deferred with next/script lazyOnload so it
             doesn't compete for main-thread time during LCP. */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-WYV0497EK9"
           strategy="lazyOnload"
         />
-        <Script id="ga-init" strategy="lazyOnload">
+        {/* The small queue runs early so a quick tap or form send is not lost. */}
+        <Script id="ga-init" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
