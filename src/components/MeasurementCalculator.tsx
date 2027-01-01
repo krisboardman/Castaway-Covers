@@ -169,7 +169,7 @@ const productConfigs = {
       backWidth: 'Back Width'
     },
     hasAngle: true,
-    measurementImage: '/images/Measurements/sofa_measurements_text.jpg',
+    measurementImage: '/images/Measurements/sofa-measurements-large-labels.png',
     curvedBackImage: '/images/Measurements/curved-back-measuring.svg'
   },
   'chaise-lounge': {
@@ -181,7 +181,7 @@ const productConfigs = {
       cushionThickness: 'Cushion Thickness (optional — enter 0 if no cushion)'
     },
     hasAngle: false,
-    measurementImage: '/images/Measurements/chaise measurements.jpg'
+    measurementImage: '/images/Measurements/chaise-measurements-flat.png'
   },
   'ottomans': {
     fields: ['width', 'length', 'height'],
@@ -211,7 +211,7 @@ const productConfigs = {
       height: 'Height'
     },
     hasAngle: false,
-    measurementImage: '/images/Measurements/tableset measurements.jpg'
+    measurementImage: '/images/Measurements/tableset-measurements-large-labels.png'
   }
 };
 
