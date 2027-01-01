@@ -19,7 +19,7 @@
   <!-- Photo gallery (image sitemap entries for each photo) -->
   <url>
     <loc>https://castawaycovers.com/gallery</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -81,6 +81,10 @@
     <image:image>
       <image:loc>https://castawaycovers.com/images/gallery/castaway-covers-red-vinyl-bar-table-cover-patio.webp</image:loc>
       <image:caption>Red Castaway Covers marine vinyl bar table cover on a patio</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://castawaycovers.com/images/Tables/castaway-covers-gray-vinyl-fire-pit-table-cover-deck.jpg</image:loc>
+      <image:caption>Gray Castaway Covers marine vinyl cover on a fire pit table on a deck</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://castawaycovers.com/images/Tables/castaway-covers-tan-vinyl-table-cover-scalloped-edge-patio.jpg</image:loc>
