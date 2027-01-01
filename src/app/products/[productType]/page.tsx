@@ -15,22 +15,28 @@ import { getProductSchemaForType } from '@/lib/structured-data';
 import { MULTI_PIECE_NOTE, PRICE_GUIDE } from '@/config/pricing';
 import { PRODUCT_PAGES } from '@/config/products';
 
-const measurementImages: Record<string, { main: string; curvedBack?: string; backrestThickness?: string }> = {
+const measurementImages: Record<string, { main: string; notes?: [string, string][]; curvedBack?: string; backrestThickness?: string }> = {
   'chairs-recliners': {
     main: '/images/Measurements/chair measurements.png',
     curvedBack: '/images/Measurements/curved-back-measuring.svg',
     backrestThickness: '/images/Measurements/backrest-thickness-measuring.svg'
   },
   'sofas-loveseats': {
-    main: '/images/Measurements/sofa_measurements_text.jpg',
+    main: '/images/Measurements/sofa-measurements-large-labels.png',
+    notes: [
+      ['Height', 'from the ground to the highest point on the sofa.'],
+      ['Depth', 'front to back. If the backrest is angled, measure to where the back is straight up and down.'],
+      ['Backrest', 'measure the seat back only, without the cushion.'],
+    ],
     curvedBack: '/images/Measurements/curved-back-measuring.svg',
     backrestThickness: '/images/Measurements/backrest-thickness-measuring.svg'
   },
-  'chaise-lounge': { main: '/images/Measurements/chaise measurements.jpg' },
-  'chaise-lounges': { main: '/images/Measurements/chaise measurements.jpg' },
+  'chaise-lounge': { main: '/images/Measurements/chaise-measurements-flat.png' },
+  'chaise-lounges': { main: '/images/Measurements/chaise-measurements-flat.png' },
   'ottomans': { main: '/images/Measurements/ottoman measurements.jpg' },
   'tables': { main: '/images/Measurements/table measurements.jpg' },
-  'table-sets': { main: '/images/Measurements/tableset measurements.jpg' },
+  // Shown on the tables page when "Table set" is picked (/products/table-sets redirects there).
+  'table-sets': { main: '/images/Measurements/tableset-measurements-large-labels.png' },
 };
 
 function MeasurementDiagrams({ productType }: { productType: string }) {
@@ -46,6 +52,13 @@ function MeasurementDiagrams({ productType }: { productType: string }) {
           className="object-contain"
         />
       </div>
+      {images.notes && (
+        <ul className="mt-3 space-y-1 text-sm text-gray-700">
+          {images.notes.map(([term, text]) => (
+            <li key={term}><strong>{term}:</strong> {text}</li>
+          ))}
+        </ul>
+      )}
       <p className="text-sm text-gray-500 mt-3">Measure at the widest points for each dimension</p>
       {images.backrestThickness && (
         <details className="mt-3 pt-3 border-t border-gray-200">
@@ -437,7 +450,7 @@ export default function ProductPage() {
                 <><strong>Measuring a table:</strong> Measure the width and length to the table edges, and the height from the floor to the tabletop.</>
               )}
               {coverType === 'set' && (
-                <><strong>Measuring a table set:</strong> Take your measurements with the chairs pushed in under the table. Measure the width and length to the <strong>outside edges of the chairs</strong> (not just the table), and for height use the <strong>chairs or the table — whichever is taller</strong>.</>
+                <><strong>Measuring a table set:</strong> Take your measurements with the chairs or benches pushed in under the table. Measure the width and length to the <strong>outside edges of the chairs or benches</strong> (not just the table), and for height use the <strong>chairs, benches or table, whichever is tallest</strong>.</>
               )}
             </div>
             )}
@@ -493,7 +506,7 @@ export default function ProductPage() {
           {/* Left: Measurement Diagrams */}
           <div className="bg-white rounded-lg shadow-sm p-4 sticky top-4 self-start">
             <h3 className="text-lg font-semibold mb-4">Measurement Guide</h3>
-            <MeasurementDiagrams productType={productType} />
+            <MeasurementDiagrams productType={productType === 'tables' && coverType === 'set' ? 'table-sets' : productType} />
           </div>
 
           {/* Right: Measurements */}
