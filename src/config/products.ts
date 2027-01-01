@@ -19,7 +19,7 @@ export const PRODUCT_PAGES: Record<string, { title: string; description: string;
   'tables': {
     title: 'Custom Table, Grill & Island Covers | Castaway Covers',
     description: 'Marine vinyl covers made to fit outdoor tables, dining sets, grills, bars and grill islands. Made in Rumson, NJ for homes across Monmouth County.',
-    intro: 'We cover dining and coffee tables, table sets with the chairs pushed in, grills, outdoor bars and grill islands. Each marine vinyl cover is sewn to your measurements, and bars and islands are quoted individually. We can measure and install in Monmouth County.',
+    intro: 'We cover dining and coffee tables, table sets with the chairs pushed in, grills, outdoor bars and grill islands. Each marine vinyl cover is sewn to your measurements. For a bar or grill island, get a price range below, which we confirm after measuring. We can measure and install in Monmouth County.',
   },
   'ottomans': {
     title: 'Custom Outdoor Ottoman Covers | Castaway Covers',
