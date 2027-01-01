@@ -13,6 +13,18 @@ export const PRICE_PER_YARD = {
 // No cover is quoted below this. Applied quietly: the site shows no note about it.
 export const COVER_MINIMUM = 225;
 
+// false: the site shows a price range and takes quote requests, and the cart is
+// hidden. true: brings back "Add to Cart" and the cart.
+export const ONLINE_ORDERING: boolean = false;
+
+// The range runs from the calculated price to about 20% above it, in $25 steps,
+// and never starts below the cover minimum.
+export function quoteRange(total: number): { low: number; high: number } {
+  const low = Math.max(COVER_MINIMUM, Math.floor(total / 25) * 25);
+  const high = Math.ceil((Math.max(total, low) * 1.2) / 25) * 25;
+  return { low, high };
+}
+
 /** Price of one cover, before add-ons. */
 export function coverPriceFor(yards: number, productType: string, coverType?: 'table' | 'set' | 'grill'): number {
   return yards > 0 ? Math.max(COVER_MINIMUM, yards * pricePerYard(productType, coverType)) : 0;
