@@ -7,6 +7,7 @@ import Link from 'next/link';
 import MeasurementCalculator from '@/components/MeasurementCalculator';
 import MeasurementCTA from '@/components/MeasurementCTA';
 import AddOnOptions from '@/components/AddOnOptions';
+import BarEstimator from '@/components/BarEstimator';
 import ColorSelector from '@/components/ColorSelector';
 import ShopifyBuyButton from '@/components/ShopifyBuyButton';
 import { useCartStore } from '@/store/cartStore';
@@ -124,9 +125,8 @@ export default function ProductPage() {
   // Sofas page only: sectionals are custom-quoted, so we hide the self-serve
   // calculator/cart and route to contact instead.
   const [isSofaSectional, setIsSofaSectional] = useState(false);
-  // Tables page: grill islands are custom-quoted like sectionals.
+  // Tables page: grill islands and bars get a price range instead of the calculator.
   const isGrillIsland = productType === 'tables' && coverType === 'grill';
-  const customQuoteLabel = isGrillIsland ? 'Grill island' : 'Sectional';
 
   const addToCart = useCartStore((state) => state.addToCart);
   const updateItem = useCartStore((state) => state.updateItem);
@@ -410,7 +410,7 @@ export default function ProductPage() {
               {([
                 { value: 'table', label: 'Table' },
                 { value: 'set', label: 'Table set (with chairs)' },
-                { value: 'grill', label: 'Grill island' },
+                { value: 'grill', label: 'Grill island or bar' },
               ] as const).map((opt) => (
                 <label
                   key={opt.value}
@@ -476,12 +476,23 @@ export default function ProductPage() {
           </div>
         )}
 
-        {isSofaSectional || isGrillIsland ? (
-          /* Sectionals and grill islands: no self-serve calculator — route to a custom quote. */
+        {isGrillIsland ? (
+          /* Grill islands and bars: a price range here, exact quote on request. */
+          <>
+            <BarEstimator />
+            <p className="mt-4 text-center text-gray-700">
+              Rather not measure?{' '}
+              <Link href="/measurement-service" className="text-brand-teal font-semibold underline">
+                See our measurement service
+              </Link>
+            </p>
+          </>
+        ) : isSofaSectional ? (
+          /* Sectionals: no self-serve calculator — route to a custom quote. */
           <div className="mt-8 bg-amber-50 border-2 border-amber-300 rounded-xl p-8 text-center">
-            <h3 className="text-2xl font-bold text-gray-900 mb-2">{customQuoteLabel}s are made to order</h3>
+            <h3 className="text-2xl font-bold text-gray-900 mb-2">Sectionals are made to order</h3>
             <p className="text-gray-700 max-w-xl mx-auto mb-5">
-              Every {customQuoteLabel.toLowerCase()} is different, so we quote them personally to make sure the cover fits
+              Every sectional is different, so we quote them personally to make sure the cover fits
               perfectly. Reach out and we&apos;ll take it from there — and if you&apos;d like, we can
               measure it for you.
             </p>
@@ -490,7 +501,7 @@ export default function ProductPage() {
                 href="/contact"
                 className="inline-block bg-brand-teal text-white font-semibold px-6 py-3 rounded-lg hover:bg-brand-teal-dark transition-colors"
               >
-                Contact us for a {customQuoteLabel.toLowerCase()} quote
+                Contact us for a sectional quote
               </Link>
               <Link
                 href="/measurement-service"
