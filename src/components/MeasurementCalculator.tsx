@@ -23,7 +23,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { getShopifyClient, findVariantBySKU, clearProductCache } from '@/lib/shopify-client';
 import { MEASUREMENT_PROMO_ACTIVE } from '@/config/site';
-import { pricePerYard } from '@/config/pricing';
+import { coverPriceFor } from '@/config/pricing';
 // Single source of truth for yardage math, shared with the standalone HTML
 // calculators in /calculators. Pilot scope: tables/table-sets.
 // @ts-ignore — plain JS module, no type declarations.
@@ -383,7 +383,7 @@ const MeasurementCalculator: React.FC<MeasurementCalculatorProps> = ({ productTy
   };
 
   const calculatePrice = (yards: number): number => {
-    return yards * pricePerYard(productType, coverType);
+    return coverPriceFor(yards, productType, coverType);
   };
 
 
