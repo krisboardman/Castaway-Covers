@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useCartStore } from '@/store/cartStore';
 import { useEffect, useState } from 'react';
 import SocialLinks from '@/components/SocialLinks';
+import { ONLINE_ORDERING } from '@/config/pricing';
 
 export default function Header() {
   const [mounted, setMounted] = useState(false);
@@ -45,6 +46,7 @@ export default function Header() {
             <Link href="/gallery" className="text-gray-700 hover:text-brand-teal font-medium transition-colors">
               Gallery
             </Link>
+            {ONLINE_ORDERING && (
             <Link href="/cart" className="relative text-gray-700 hover:text-brand-teal font-medium transition-colors">
               Cart
               {mounted && itemCount > 0 && (
@@ -53,6 +55,7 @@ export default function Header() {
                 </span>
               )}
             </Link>
+            )}
             <Link
               href="/design"
               className="bg-brand-teal text-white px-6 py-2 rounded-full hover:bg-brand-teal-dark transition-colors font-semibold"
@@ -68,6 +71,7 @@ export default function Header() {
 
           {/* Mobile: cart + hamburger */}
           <div className="flex md:hidden items-center gap-4">
+            {ONLINE_ORDERING && (
             <Link
               href="/cart"
               className="relative text-gray-700 hover:text-brand-teal font-medium transition-colors"
@@ -80,6 +84,7 @@ export default function Header() {
                 </span>
               )}
             </Link>
+            )}
             <a
               href="sms:+17326390162"
               className="text-sm font-semibold text-brand-teal border border-brand-teal rounded-full px-3 py-1.5 whitespace-nowrap hover:bg-brand-teal/10"

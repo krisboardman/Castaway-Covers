@@ -12,7 +12,10 @@ import ColorSelector from '@/components/ColorSelector';
 import ShopifyBuyButton from '@/components/ShopifyBuyButton';
 import { useCartStore } from '@/store/cartStore';
 import { getProductSchemaForType } from '@/lib/structured-data';
-import { MULTI_PIECE_NOTE, PRICE_GUIDE } from '@/config/pricing';
+import { MULTI_PIECE_NOTE, ONLINE_ORDERING, PRICE_GUIDE, quoteRange } from '@/config/pricing';
+import QuoteRequest from '@/components/QuoteRequest';
+import { getMeasurementLabel } from '@/lib/measurement-labels';
+import { trackEvent } from '@/lib/analytics';
 import { PRODUCT_PAGES } from '@/config/products';
 
 const measurementImages: Record<string, { main: string; notes?: [string, string][]; curvedBack?: string; backrestThickness?: string }> = {
@@ -245,6 +248,27 @@ export default function ProductPage() {
     if (magnets) total += 35 * quantity;
     if (premiumColorCharge > 0) total += premiumColorCharge;
     return total;
+  };
+
+  // Quote mode: a range in place of a price, and what gets sent with the request.
+  const range = !ONLINE_ORDERING && coverPrice > 0 ? quoteRange(calculateTotal()) : null;
+  const dropNames: Record<string, string> = {
+    tabletop: 'Tabletop only',
+    seats: `Over the seats (seat height ${measurements.tableSeatHeight}")`,
+    full: 'Full coverage',
+  };
+  const addOnNames = [snapStraps && 'Snap straps', handles && 'Handles', magnets && 'Split cover with snaps'];
+  const quoteDetails: Record<string, string> = {
+    cover: productType === 'tables' ? (coverType === 'set' ? 'Table set' : 'Table') : productName,
+    quantity: String(quantity),
+    measurements: Object.entries(measurements)
+      .filter(([field, value]) => !field.startsWith('table') && Number(value) > 0)
+      .map(([field, value]) => `${field === 'cushionThickness' ? 'Cushion Thickness' : getMeasurementLabel(productType, field)}: ${value}"`)
+      .join('; '),
+    ...(measurements.tableDropMode && { drop: dropNames[measurements.tableDropMode] }),
+    add_ons: addOnNames.filter(Boolean).join(', ') || 'None',
+    color: selectedColor || 'Not chosen yet',
+    yards_per_cover: String(yards),
   };
 
   const handleAddToCart = () => {
@@ -504,7 +528,8 @@ export default function ProductPage() {
         {/* Measurement Diagrams and Calculator Side by Side */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
           {/* Left: Measurement Diagrams */}
-          <div className="bg-white rounded-lg shadow-sm p-4 sticky top-4 self-start">
+          {/* Sticky only beside the form; stacked on a phone it would cover the inputs. */}
+          <div className="bg-white rounded-lg shadow-sm p-4 lg:sticky lg:top-24 self-start">
             <h3 className="text-lg font-semibold mb-4">Measurement Guide</h3>
             <MeasurementDiagrams productType={productType === 'tables' && coverType === 'set' ? 'table-sets' : productType} />
           </div>
@@ -523,9 +548,18 @@ export default function ProductPage() {
                 setMeasurements(allMeasurements);
                 setMeasurementConfirmed(false); // Reset confirmation when measurements change
                 setIsCustomOrder(!variantId); // No variant = custom order
+                if (!ONLINE_ORDERING) trackEvent('estimate_shown', { kind: productType });
               }}
               initialMeasurements={measurements}
+              onStale={ONLINE_ORDERING ? undefined : () => setCoverPrice(0)}
             />
+            {range && (
+              <a href="#estimate" className="mt-4 block bg-white rounded-lg shadow p-4 text-center border-2 border-brand-teal">
+                <span className="block text-sm text-gray-600">Estimated price</span>
+                <span className="block text-3xl font-bold text-gray-900">${range.low.toLocaleString('en-US')} to ${range.high.toLocaleString('en-US')}</span>
+                <span className="block text-sm font-semibold text-brand-teal mt-1">📷 Add photos and request your exact quote ↓</span>
+              </a>
+            )}
           </div>
         </div>
 
@@ -537,7 +571,11 @@ export default function ProductPage() {
           </svg>
           <div className="text-sm text-gray-700">
             <p className="font-semibold text-brand-teal-dark mb-1">Not sure about a measurement?</p>
-            <p>You&apos;ll be able to upload photos of your furniture at checkout — we personally review every order and will reach out if anything looks off before charging you.</p>
+            {ONLINE_ORDERING ? (
+              <p>You&apos;ll be able to upload photos of your furniture at checkout — we personally review every order and will reach out if anything looks off before charging you.</p>
+            ) : (
+              <p>Rough numbers are fine for a price range. After you see it, you can <a href="#estimate" className="underline font-semibold">add photos and ask for an exact quote</a>, and we&apos;ll check your numbers.</p>
+            )}
           </div>
         </div>
 
@@ -662,7 +700,22 @@ export default function ProductPage() {
           </div>
         </div>
         
-        {/* Order Summary - Bottom */}
+        {/* Estimate and quote request (quote mode), or order summary and cart */}
+        {!ONLINE_ORDERING ? (
+        <div id="estimate" className="mt-8 max-w-2xl mx-auto bg-white p-6 md:p-8 rounded-xl shadow-sm scroll-mt-24">
+          {!range && (
+            <p className="text-center text-gray-700">
+              Enter your measurements above and tap &ldquo;See my price range&rdquo;. Then you can add photos and ask for an exact quote.
+            </p>
+          )}
+          <QuoteRequest
+            range={range}
+            subject={`${quoteDetails.cover} quote request`}
+            details={quoteDetails}
+          />
+          {range && <p className="text-xs text-gray-500 mt-4">{MULTI_PIECE_NOTE}</p>}
+        </div>
+        ) : (
         <div className="mt-8">
           <div className="bg-white p-6 rounded-lg shadow">
             <h2 className="text-xl font-semibold mb-4">Order Summary</h2>
@@ -754,6 +807,7 @@ export default function ProductPage() {
             />
           </div>
         </div>
+        )}
         </>
         )}
 

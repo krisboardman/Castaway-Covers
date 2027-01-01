@@ -12,7 +12,7 @@ export const pageMetadata = {
   design: {
     path: '/design',
     title: 'Design Your Custom Cover | Castaway Covers',
-    description: 'Choose from chairs, sofas, tables, chaise lounges, and more. Get perfectly fitted covers for your outdoor furniture. Easy online ordering with measurement guides.',
+    description: 'Choose from chairs, sofas, tables, chaise lounges, and more. Get perfectly fitted covers for your outdoor furniture. Get a price range online with our measurement guides.',
     keywords: 'custom furniture covers, design covers, patio chair covers, outdoor sofa covers, table covers',
   },
   products: {

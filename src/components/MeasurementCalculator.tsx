@@ -23,7 +23,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { getShopifyClient, findVariantBySKU, clearProductCache } from '@/lib/shopify-client';
 import { MEASUREMENT_PROMO_ACTIVE } from '@/config/site';
-import { coverPriceFor } from '@/config/pricing';
+import { coverPriceFor, ONLINE_ORDERING } from '@/config/pricing';
 // Single source of truth for yardage math, shared with the standalone HTML
 // calculators in /calculators. Pilot scope: tables/table-sets.
 // @ts-ignore — plain JS module, no type declarations.
@@ -36,6 +36,8 @@ interface MeasurementCalculatorProps {
   // Tables page only: 'table' | 'set' | 'grill'. Only a 'set' has chair seats,
   // so the "Over the seats" drape is hidden otherwise.
   coverType?: 'table' | 'set' | 'grill';
+  // Called when an input changes, so a price already shown can be cleared.
+  onStale?: () => void;
 }
 
 interface BaseMeasurements {
@@ -215,7 +217,7 @@ const productConfigs = {
   }
 };
 
-const MeasurementCalculator: React.FC<MeasurementCalculatorProps> = ({ productType, onCalculate, initialMeasurements, coverType }) => {
+const MeasurementCalculator: React.FC<MeasurementCalculatorProps> = ({ productType, onCalculate, initialMeasurements, coverType, onStale }) => {
   const [measurements, setMeasurements] = useState<any>(initialMeasurements || {
     length: 0,
     width: 0,
@@ -267,7 +269,8 @@ const MeasurementCalculator: React.FC<MeasurementCalculatorProps> = ({ productTy
   // Reset calculated state when measurements change
   useEffect(() => {
     setHasCalculated(false);
-  }, [measurements, coverType]);
+    onStale?.(); // any shown price no longer matches what is on screen
+  }, [measurements, coverType, tableDropMode, tableSeatHeight]);
 
   // Calculate AT2F (Armrest-Top to Front) for furniture with backrests
   // This uses the HTML calculator formula: √[(H - F2A)² + D²]
@@ -398,6 +401,17 @@ const MeasurementCalculator: React.FC<MeasurementCalculatorProps> = ({ productTy
       const yards = calculateYards(measurements);
       const shopifySKU = generateShopifySKU(yards); // New Shopify SKU format
       const price = calculatePrice(yards);
+
+      // Quote mode needs no Shopify product, only the price.
+      if (!ONLINE_ORDERING) {
+        const angle = config.hasAngle ? calculateAngle() : 0;
+        const isTable = productType === 'tables' || productType === 'table-sets';
+        onCalculate(displaySKU, '', price, yards, angle, {
+          ...measurements,
+          ...(isTable && { tableDropMode, tableSeatHeight }),
+        });
+        return;
+      }
 
       // Look up the variant in Shopify
       const variantInfo = await findVariantBySKU(shopifySKU);
@@ -554,8 +568,8 @@ const MeasurementCalculator: React.FC<MeasurementCalculatorProps> = ({ productTy
                   </p>
                   <p className="text-xs text-red-700 mt-1">
                     The value has been reduced to {hardMaximums[productType]?.[field]}″. If your piece is actually larger,{' '}
-                    <a href="/contact" className="underline font-semibold">contact us for a custom quote</a>{' '}
-                    — do not place this order at the reduced size.
+                    <a href="/contact" className="underline font-semibold">contact us for a custom quote</a>
+                    {ONLINE_ORDERING ? ' — do not place this order at the reduced size.' : '.'}
                   </p>
                 </div>
               )}
@@ -639,6 +653,7 @@ const MeasurementCalculator: React.FC<MeasurementCalculatorProps> = ({ productTy
       )}
 
       {/* Important measurement warning — below the boxes so they come sooner on phones */}
+      {ONLINE_ORDERING && (
       <div className="mb-4 p-4 bg-yellow-50 border border-yellow-200 rounded-md">
         <p className="text-sm font-semibold text-yellow-800 mb-1">
           ⚠️ Important: Custom Cover Measurement Notice
@@ -650,6 +665,7 @@ const MeasurementCalculator: React.FC<MeasurementCalculatorProps> = ({ productTy
           <a href="/contact" className="underline hover:text-yellow-900">Contact us</a> if you have any questions on measuring.
         </p>
       </div>
+      )}
 
       <button
         onClick={handleCalculate}
@@ -661,10 +677,12 @@ const MeasurementCalculator: React.FC<MeasurementCalculatorProps> = ({ productTy
         disabled={!config.fields.filter(field => field !== 'armLength' && field !== 'cushionThickness').every(field => measurements[field] > 0) || !seatHeightOk || Object.keys(capExceeded).length > 0}
       >
         {Object.keys(capExceeded).length > 0
-          ? '🚫 Cannot order — measurement exceeds maximum'
-          : (config.fields.filter(field => field !== 'armLength' && field !== 'cushionThickness').every(field => measurements[field] > 0) && !hasCalculated
-            ? '⚠️ Click to Update Price & Size'
-            : 'Calculate Cover Size & Price')}
+          ? `🚫 ${ONLINE_ORDERING ? 'Cannot order — measurement' : 'Measurement'} exceeds maximum`
+          : !ONLINE_ORDERING
+            ? 'See my price range'
+            : (config.fields.filter(field => field !== 'armLength' && field !== 'cushionThickness').every(field => measurements[field] > 0) && !hasCalculated
+              ? '⚠️ Click to Update Price & Size'
+              : 'Calculate Cover Size & Price')}
       </button>
 
       {/* Cushion warning for chaise lounge — show after calculation */}
