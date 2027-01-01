@@ -15,12 +15,13 @@ export const PRICE_PER_YARD = {
 export const MULTI_PIECE_NOTE =
   'Prices are per cover. Ordering several of the same piece, like four matching chairs? You\'ll get a discount, because we design them once and measure and install them in the same visit. Your final invoice will reflect it.';
 
-// Orders below this are billed at the minimum.
-export const ORDER_MINIMUM = 350;
+// Orders below this are billed at the minimum. 0 means no minimum, and the
+// cart then shows nothing about one.
+export const ORDER_MINIMUM = 0;
 
 // Shown to visitors before they measure anything.
 export const PRICE_GUIDE =
-  `Orders start at $${ORDER_MINIMUM}. Sectionals and full sets usually run $800 to $1,800.`;
+  'Small covers start around $225. Sectionals and full sets usually run $800 to $1,800.';
 
 export function pricePerYard(productType: string, coverType?: 'table' | 'set' | 'grill'): number {
   switch (productType) {
