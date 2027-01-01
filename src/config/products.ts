@@ -9,7 +9,7 @@ export const PRODUCT_PAGES: Record<string, { title: string; description: string;
   'sofas-loveseats': {
     title: 'Custom Outdoor Sofa & Sectional Covers | Castaway Covers',
     description: 'Marine vinyl covers made to fit outdoor sofas, loveseats and sectionals. Made in Rumson, NJ, with local measuring and installation in Monmouth County.',
-    intro: 'From loveseats to long sofas and sectionals, each cover is sewn to your furniture from marine-grade vinyl. Order a sofa or loveseat cover below, or ask us for a sectional quote. In Monmouth County we can measure and install it for you.',
+    intro: 'From loveseats to long sofas and sectionals, each cover is sewn to your furniture from marine-grade vinyl. Order a sofa or loveseat cover below. For a sectional, choose Sectional to get a price range, which we confirm after measuring. In Monmouth County we can measure and install it for you.',
   },
   'chaise-lounge': {
     title: 'Custom Chaise Lounge Covers | Castaway Covers',
